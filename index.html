@@ -11,79 +11,79 @@
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6fb;color:#1f2740;-webkit-font-smoothing:antialiased}
-header{background:#fff;border-bottom:1px solid #e3e8f2;padding:0 24px;display:flex;align-items:center;gap:36px;height:60px;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(20,40,80,.04)}
-.brand{font-size:17px;font-weight:700;color:#2b3a67;white-space:nowrap}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#F7FAFD;color:#2B2F36;-webkit-font-smoothing:antialiased}
+header{background:#fff;border-bottom:1px solid #EFF0F1;padding:0 24px;display:flex;align-items:center;gap:36px;height:60px;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(20,40,80,.04)}
+.brand{font-size:17px;font-weight:700;color:#1E3C72;white-space:nowrap}
 nav{display:flex;gap:6px;flex-wrap:wrap}
-.tab{border:none;background:transparent;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:14px;color:#7b86a3;font-weight:500;transition:.15s}
-.tab:hover{background:#f2f5fc}
-.tab.active{background:#eef2ff;color:#4f7cff}
+.tab{border:none;background:transparent;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:14px;color:#6B7280;font-weight:500;transition:.15s}
+.tab:hover{background:#F7FAFD}
+.tab.active{background:#DEEAF7;color:#1E3C72}
 main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 .view{display:none}
 .view.active{display:block}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #dbe2f0;background:#fff;color:#38456b;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:500;transition:.15s;user-select:none}
-.btn:hover{border-color:#b9c6e6;background:#f8faff}
-.btn.primary{background:#4f7cff;border-color:#4f7cff;color:#fff;box-shadow:0 2px 8px rgba(79,124,255,.28)}
-.btn.primary:hover{background:#3f6bef}
-.btn:disabled{background:#9db4f5;border-color:#9db4f5;color:#fff;cursor:not-allowed;box-shadow:none}
-.btn.danger{color:#d9534f;border-color:#f0d0cf}
-.btn.danger:hover{background:#fdf4f4}
-.hint{font-size:12.5px;color:#7b86a3;margin-bottom:12px;line-height:1.7}
-.subtabs{display:flex;gap:4px;background:#eef2f9;padding:5px;border-radius:10px;margin-bottom:14px;flex-wrap:wrap}
-.subtab{border:none;background:transparent;padding:7px 16px;border-radius:7px;cursor:pointer;font-size:13px;color:#7b86a3;font-weight:500;transition:.15s}
-.subtab:hover{color:#4f7cff}
-.subtab.active{background:#fff;color:#4f7cff;box-shadow:0 1px 4px rgba(20,40,80,.08)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #D8E1EF;background:#fff;color:#2B2F36;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:500;transition:.15s;user-select:none}
+.btn:hover{border-color:#AFC5E4;background:#F7FAFD}
+.btn.primary{background:#1E3C72;border-color:#1E3C72;color:#fff;box-shadow:0 2px 8px rgba(79,124,255,.28)}
+.btn.primary:hover{background:#17305B}
+.btn:disabled{background:#9FB6DC;border-color:#9FB6DC;color:#fff;cursor:not-allowed;box-shadow:none}
+.btn.danger{color:#EA580C;border-color:#F6D5BC}
+.btn.danger:hover{background:#FFF4EC}
+.hint{font-size:12.5px;color:#6B7280;margin-bottom:12px;line-height:1.7}
+.subtabs{display:flex;gap:4px;background:#F7FAFD;padding:5px;border-radius:10px;margin-bottom:14px;flex-wrap:wrap}
+.subtab{border:none;background:transparent;padding:7px 16px;border-radius:7px;cursor:pointer;font-size:13px;color:#6B7280;font-weight:500;transition:.15s}
+.subtab:hover{color:#1E3C72}
+.subtab.active{background:#fff;color:#1E3C72;box-shadow:0 1px 4px rgba(20,40,80,.08)}
 .subview{display:none}
 .subview.active{display:block}
-.table-wrap{background:#fff;border-radius:12px;border:1px solid #e3e8f2;overflow:auto;max-height:60vh}
+.table-wrap{background:#fff;border-radius:12px;border:1px solid #EFF0F1;overflow:auto;max-height:60vh}
 .data-table{border-collapse:collapse;width:100%;font-size:13px}
-.data-table th{background:#f7f9ff;position:sticky;top:0;z-index:3;font-weight:600;color:#38456b;text-align:left;padding:8px 10px;border:1px solid #edf1f8;white-space:nowrap}
-.data-table td{border:1px solid #edf1f8;padding:6px 10px;outline:none;white-space:nowrap;text-align:center}
-.data-table td.editable-cell[contenteditable]:focus{background:#f2f7ff;box-shadow:inset 0 0 0 2px #4f7cff}
-.data-table td.idx,.data-table th.idx{width:44px;text-align:center;color:#9aa5c0;background:#fafbfe;font-size:12px}
-.data-table td.ops,.data-table th.ops{width:56px;text-align:center;background:#fafbfe}
-.data-table td.name-cell{text-align:left;font-weight:500;color:#2b3a67}
+.data-table th{background:#F7FAFD;position:sticky;top:0;z-index:3;font-weight:600;color:#2B2F36;text-align:left;padding:8px 10px;border:1px solid #EFF0F1;white-space:nowrap}
+.data-table td{border:1px solid #EFF0F1;padding:6px 10px;outline:none;white-space:nowrap;text-align:center}
+.data-table td.editable-cell[contenteditable]:focus{background:#DEEAF7;box-shadow:inset 0 0 0 2px #1E3C72}
+.data-table td.idx,.data-table th.idx{width:44px;text-align:center;color:#9AA5B1;background:#F7FAFD;font-size:12px}
+.data-table td.ops,.data-table th.ops{width:56px;text-align:center;background:#F7FAFD}
+.data-table td.name-cell{text-align:left;font-weight:500;color:#1E3C72}
 .data-table td.score-cell{font-variant-numeric:tabular-nums}
-.data-table tr:hover td{background:#f8faff}
-.data-table tr:hover td.idx,.data-table tr:hover td.ops{background:#fafbfe}
-.data-table td.absent{color:#e05555;font-weight:500}
-.del-row,.del-col{border:none;background:transparent;color:#c3ccdf;cursor:pointer;font-size:13px;padding:2px 6px;border-radius:4px}
-.del-row:hover,.del-col:hover{color:#e05555;background:#fdeeee}
-.empty{padding:60px 20px;text-align:center;color:#9aa5c0;font-size:14px}
-.panel{background:#fff;border:1px solid #e3e8f2;border-radius:12px;padding:18px 20px;margin-bottom:16px}
-.panel-title{font-size:15px;font-weight:700;color:#2b3a67;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.panel-title::before{content:"";width:4px;height:15px;background:#4f7cff;border-radius:2px}
+.data-table tr:hover td{background:#F7FAFD}
+.data-table tr:hover td.idx,.data-table tr:hover td.ops{background:#F7FAFD}
+.data-table td.absent{color:#EA580C;font-weight:500}
+.del-row,.del-col{border:none;background:transparent;color:#AFC5E4;cursor:pointer;font-size:13px;padding:2px 6px;border-radius:4px}
+.del-row:hover,.del-col:hover{color:#EA580C;background:#FFF1E8}
+.empty{padding:60px 20px;text-align:center;color:#9AA5B1;font-size:14px}
+.panel{background:#fff;border:1px solid #EFF0F1;border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.panel-title{font-size:15px;font-weight:700;color:#1E3C72;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.panel-title::before{content:"";width:4px;height:15px;background:#1E3C72;border-radius:2px}
 /* 「恢复默认排版」：标题右侧按钮 */
-.panel-title .ppt-reset{margin-left:auto;padding:4px 10px;border:1px solid #dbe2f0;background:#fff;border-radius:6px;color:#54608a;font-size:12px;font-weight:500;cursor:pointer;line-height:1.6}
-.panel-title .ppt-reset:hover{border-color:#f25f7a;color:#f25f7a}
+.panel-title .ppt-reset{margin-left:auto;padding:4px 10px;border:1px solid #D8E1EF;background:#fff;border-radius:6px;color:#6B7280;font-size:12px;font-weight:500;cursor:pointer;line-height:1.6}
+.panel-title .ppt-reset:hover{border-color:#EA580C;color:#EA580C}
 .line-row,.segment-row,.indicator-row{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
-.line-row label,.segment-row label{font-size:13.5px;color:#38456b;font-weight:500;min-width:60px}
-.line-row input,.segment-row input,.indicator-row input{padding:7px 10px;border:1px solid #dbe2f0;border-radius:7px;font-size:13.5px;outline:none}
-.line-row input:focus,.segment-row input:focus{border-color:#4f7cff;box-shadow:0 0 0 3px rgba(79,124,255,.1)}
-.line-row select,.segment-row select{padding:7px 8px;border:1px solid #dbe2f0;border-radius:7px;font-size:13.5px;outline:none;background:#fff}
-.line-row .unit{font-size:12.5px;color:#7b86a3}
-.line-row .tag{font-size:11.5px;color:#9aa5c0;background:#f4f6fb;padding:2px 8px;border-radius:10px}
-.seg-range{display:flex;align-items:center;gap:4px;background:#f7f9ff;border:1px solid #e6ecfa;border-radius:7px;padding:3px 6px}
-.seg-range input{width:64px;padding:5px 6px;border:1px solid #e3e8f2;border-radius:5px;font-size:13px;outline:none}
-.seg-range select{width:38px;padding:5px 2px;border:1px solid #e3e8f2;border-radius:5px;font-size:13px;outline:none;background:#fff}
-.seg-range input:focus{border-color:#4f7cff}
-.indicator-row label{display:flex;align-items:center;gap:7px;background:#f7f9ff;border:1px solid #e6ecfa;padding:8px 15px;border-radius:8px;font-size:13.5px;cursor:pointer;font-weight:500;color:#38456b}
-.indicator-row input{accent-color:#4f7cff;cursor:pointer}
+.line-row label,.segment-row label{font-size:13.5px;color:#2B2F36;font-weight:500;min-width:60px}
+.line-row input,.segment-row input,.indicator-row input{padding:7px 10px;border:1px solid #D8E1EF;border-radius:7px;font-size:13.5px;outline:none}
+.line-row input:focus,.segment-row input:focus{border-color:#1E3C72;box-shadow:0 0 0 3px rgba(79,124,255,.1)}
+.line-row select,.segment-row select{padding:7px 8px;border:1px solid #D8E1EF;border-radius:7px;font-size:13.5px;outline:none;background:#fff}
+.line-row .unit{font-size:12.5px;color:#6B7280}
+.line-row .tag{font-size:11.5px;color:#9AA5B1;background:#F7FAFD;padding:2px 8px;border-radius:10px}
+.seg-range{display:flex;align-items:center;gap:4px;background:#F7FAFD;border:1px solid #DEEAF7;border-radius:7px;padding:3px 6px}
+.seg-range input{width:64px;padding:5px 6px;border:1px solid #EFF0F1;border-radius:5px;font-size:13px;outline:none}
+.seg-range select{width:38px;padding:5px 2px;border:1px solid #EFF0F1;border-radius:5px;font-size:13px;outline:none;background:#fff}
+.seg-range input:focus{border-color:#1E3C72}
+.indicator-row label{display:flex;align-items:center;gap:7px;background:#F7FAFD;border:1px solid #DEEAF7;padding:8px 15px;border-radius:8px;font-size:13.5px;cursor:pointer;font-weight:500;color:#2B2F36}
+.indicator-row input{accent-color:#1E3C72;cursor:pointer}
 .stat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
-.stat-card{background:linear-gradient(160deg,#f7f9ff,#eef3ff);border:1px solid #e2eafd;border-radius:10px;padding:13px 15px}
-.stat-card .lab{font-size:12.5px;color:#7b86a3;margin-bottom:5px}
-.stat-card .val{font-size:20px;font-weight:700;color:#2b3a67}
-.stat-card .val small{font-size:11.5px;font-weight:500;color:#8b95b3;margin-left:3px}
+.stat-card{background:#DEEAF7;border:1px solid #DEEAF7;border-radius:10px;padding:13px 15px}
+.stat-card .lab{font-size:12.5px;color:#6B7280;margin-bottom:5px}
+.stat-card .val{font-size:20px;font-weight:700;color:#1E3C72}
+.stat-card .val small{font-size:11.5px;font-weight:500;color:#6B7280;margin-left:3px}
 .res-table{width:100%;border-collapse:collapse;font-size:12.5px}
-.res-table th{background:#f7f9ff;color:#38456b;font-weight:600;padding:9px 8px;text-align:center;border:1px solid #e8eefb;white-space:nowrap}
-.res-table td{padding:8px 8px;text-align:center;border:1px solid #eef2fa;white-space:nowrap}
-.res-table td.row-name{font-weight:600;color:#2b3a67;background:#fbfcff;text-align:left}
-.res-table tr:hover td{background:#f8faff}
-.res-table .up{color:#2fa885;font-weight:600}
-.res-table .down{color:#e05555;font-weight:600}
-.chart-box{border:1px solid #eef2fa;border-radius:10px;padding:13px 13px 8px;background:#fcfdff;margin-bottom:14px}
-.chart-title{font-size:var(--ana-chart-title-size,13px);font-weight:600;color:#38456b;margin-bottom:6px;padding-left:2px}
+.res-table th{background:#1E3C72;color:#fff;font-weight:600;padding:9px 8px;text-align:center;border:1px solid #2E5A9C;white-space:nowrap}
+.res-table td{padding:8px 8px;text-align:center;border:1px solid #EFF0F1;white-space:nowrap;color:#2B2F36}
+.res-table td.row-name{font-weight:600;color:#1E3C72;background:#F7FAFD;text-align:left}
+.res-table tr:hover td{background:#F7FAFD}
+.res-table .up{color:#1E3C72;font-weight:600}
+.res-table .down{color:#EA580C;font-weight:600}
+.chart-box{border:1px solid #EFF0F1;border-radius:10px;padding:13px 13px 8px;background:#FFFFFF;margin-bottom:14px}
+.chart-title{font-size:var(--ana-chart-title-size,13px);font-weight:700;color:#1E3C72;margin-bottom:6px;padding-left:2px}
 .chart{width:100%;height:280px}
 /* 溢出内容等比缩放容器（PPT 截图防截断） */
 .fit-inner { width: 100%; transform-origin: top left; }
@@ -96,51 +96,57 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 
 /* 富文本编辑区 */
 .rich-editor-wrap { position: relative; margin-top: 10px; }
-.rich-toolbar { display: flex; gap: 8px; background: #f0f4ff; padding: 6px 12px; border-radius: 6px 6px 0 0; border: 1px solid #dbe2f0; border-bottom: none; }
-.rich-toolbar button { background: #fff; border: 1px solid #dbe2f0; border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 12px; color: #38456b; display: flex; align-items: center; justify-content: center; }
-.rich-toolbar button:hover { background: #e8efff; }
+.rich-toolbar { display: flex; gap: 8px; background: #F7FAFD; padding: 6px 12px; border-radius: 6px 6px 0 0; border: 1px solid #D8E1EF; border-bottom: none; }
+.rich-toolbar button { background: #fff; border: 1px solid #D8E1EF; border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 12px; color: #2B2F36; display: flex; align-items: center; justify-content: center; }
+.rich-toolbar button:hover { background: #DEEAF7; }
 .rich-toolbar .color-btn { width: 20px; height: 20px; padding: 0; border-radius: 50%; }
-.editable { border: 1px dashed transparent; border-radius: 0 0 8px 8px; padding: 12px 14px; font-size: 13.2px; line-height: 1.85; color: #38456b; outline: none; transition: .15s; background: #fbfcff; }
-.editable:focus { border-color: #4f7cff; background: #fff; box-shadow: 0 0 0 3px rgba(79,124,255,.1); }
+.editable { border: 1px dashed transparent; border-radius: 0 0 8px 8px; padding: 12px 14px; font-size: 13.2px; line-height: 1.85; color: #2B2F36; outline: none; transition: .15s; background: #F7FAFD; }
+.editable:focus { border-color: #1E3C72; background: #fff; box-shadow: 0 0 0 3px rgba(79,124,255,.1); }
 .editable p { margin: 0 0 8px; }
 .editable p:last-child { margin-bottom: 0; }
-.editable b { color: #2b3a67; }
+.editable b { color: #1E3C72; }
 
-.muted{color:#9aa5c0;font-weight:400;font-size:12px}
-.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%) translateY(-16px);background:#2b3a67;color:#fff;padding:10px 22px;border-radius:8px;font-size:13.5px;opacity:0;pointer-events:none;transition:.28s;z-index:999;box-shadow:0 6px 22px rgba(20,40,80,.22)}
+.muted{color:#9AA5B1;font-weight:400;font-size:12px}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%) translateY(-16px);background:#1E3C72;color:#fff;padding:10px 22px;border-radius:8px;font-size:13.5px;opacity:0;pointer-events:none;transition:.28s;z-index:999;box-shadow:0 6px 22px rgba(20,40,80,.22)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#reportWrap{background:#ddd;border:1px solid #e3e8f2;border-radius:12px;overflow:auto;padding:20px;display:flex;flex-direction:column;align-items:center;gap:20px;min-height:400px}
-.report-empty{padding:80px 20px;text-align:center;color:#9aa5c0;font-weight:500}
+#reportWrap{background:#ddd;border:1px solid #EFF0F1;border-radius:12px;overflow:auto;padding:20px;display:flex;flex-direction:column;align-items:center;gap:20px;min-height:400px}
+.report-empty{padding:80px 20px;text-align:center;color:#9AA5B1;font-weight:500}
 /* 报告下载栏：生成完成后提供真实 <a download> 链接，避免浏览器拦截“异步自动下载” */
-.dl-bar{width:100%;max-width:900px;background:#fff;border:1px solid #e3e8f2;border-radius:12px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(20,40,80,.06)}
-.dl-bar .dl-ok{font-size:14px;font-weight:700;color:#1B4332}
-.dl-bar .dl-ok small{display:block;font-weight:400;font-size:12px;color:#7b86a3;margin-top:4px;line-height:1.6}
+.dl-bar{width:100%;max-width:900px;background:#fff;border:1px solid #EFF0F1;border-radius:12px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(20,40,80,.06)}
+.dl-bar .dl-ok{font-size:14px;font-weight:700;color:#1E3C72}
+.dl-bar .dl-ok small{display:block;font-weight:400;font-size:12px;color:#6B7280;margin-top:4px;line-height:1.6}
 .dl-bar .dl-links{display:flex;gap:10px;flex-wrap:wrap}
-.dl-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid #dbe2f0;background:#fff;color:#38456b;padding:9px 18px;border-radius:9px;font-size:13.5px;font-weight:600;transition:.15s;white-space:nowrap}
-.dl-btn:hover{border-color:#b9c6e6;background:#f8faff}
-.dl-btn.primary{background:#4f7cff;border-color:#4f7cff;color:#fff;box-shadow:0 2px 8px rgba(79,124,255,.28)}
-.dl-btn.primary:hover{background:#3f6bef}
+.dl-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid #D8E1EF;background:#fff;color:#2B2F36;padding:9px 18px;border-radius:9px;font-size:13.5px;font-weight:600;transition:.15s;white-space:nowrap}
+.dl-btn:hover{border-color:#AFC5E4;background:#F7FAFD}
+.dl-btn.primary{background:#1E3C72;border-color:#1E3C72;color:#fff;box-shadow:0 2px 8px rgba(79,124,255,.28)}
+.dl-btn.primary:hover{background:#17305B}
 #pdfStage{position:absolute;left:-99999px;top:0;width:1280px;background:#fff;overflow:hidden}
 
-/* 知析报告专用样式 */
-.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; box-sizing: border-box; font-family: sans-serif; }
-.slide-cover { background: #152A28; color: #fff; padding: 60px 80px; }
-.slide-content { background: #F4F1E9; padding: 48px 64px; display: flex; flex-direction: column; }
-.slide-content::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: #1B4332; }
-.s-header { display: flex; justify-content: space-between; border-bottom: 1px solid #D1D5DB; padding-bottom: 10px; margin-bottom: 20px; font-size: 14px; color: #6B7280; flex-shrink: 0; }
-.s-title { margin-bottom: 26px; flex-shrink: 0; }
-.s-title .en { color: #D4A35A; font-size: 14px; font-weight: 700; letter-spacing: 2px; margin-bottom: 6px; text-transform: uppercase; }
-.s-title h2 { font-size: var(--ppt-title-size, 40px); color: #1F2937; margin: 0; font-weight: 800; }
+/* 报告主题（参考《初中数学考试成绩分析报告》）：藏蓝 #1E3C72 + 橙 #EA580C + 浅蓝 #DEEAF7，白底浅色版式 */
+:root{
+  --rpt-navy:#1E3C72; --rpt-navy-deep:#17305B; --rpt-orange:#EA580C; --rpt-orange-soft:#D96A2E;
+  --rpt-blue-soft:#DEEAF7; --rpt-blue-pale:#F7FAFD; --rpt-peach:#FFF1E8;
+  --rpt-ink:#2B2F36; --rpt-gray:#6B7280; --rpt-line:#EFF0F1; --rpt-border:#BFD5EE;
+}
+.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; box-sizing: border-box; font-family: "Microsoft YaHei","PingFang SC",sans-serif; color: var(--rpt-ink); }
+.slide-cover { background: #fff; color: var(--rpt-navy); padding: 60px 80px; }
+.slide-cover::before { content: ''; position: absolute; left: 80px; top: 160px; width: 6px; height: 210px; background: var(--rpt-navy); }
+.slide-content { background: #fff; padding: 48px 64px; display: flex; flex-direction: column; }
+.s-header { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rpt-line); padding-bottom: 10px; margin-bottom: 20px; font-size: 14px; color: var(--rpt-gray); flex-shrink: 0; }
+.s-title { margin-bottom: 26px; flex-shrink: 0; border-bottom: 1px solid var(--rpt-blue-soft); padding-bottom: 14px; }
+.s-title .en { color: var(--rpt-orange); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 6px; text-transform: uppercase; }
+.s-title h2 { font-size: var(--ppt-title-size, 40px); color: var(--rpt-navy); margin: 0; font-weight: 800; }
 .s-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; flex-shrink: 0; }
-.s-card { background: #fff; border-radius: 6px; padding: 14px 18px; position: relative; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #E5E0D8; }
+.s-card { background: var(--rpt-blue-soft); border-radius: 10px; padding: 14px 18px; position: relative; }
 .s-card .line { position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 4px 4px 0; }
-.s-card .lab { font-size: 14px; color: #6B7280; margin-bottom: 6px; }
-.s-card .val { font-size: calc(var(--ppt-body-size, 15px) + 9px); font-weight: 700; color: #1F2937; margin-bottom: 4px; }
-.s-card .val span { font-size: 13px; font-weight: 400; color: #6B7280; margin-left: 4px; }
-.s-card .desc { font-size: 12px; color: #9CA3AF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-card .lab { font-size: 14px; color: var(--rpt-gray); margin-bottom: 6px; }
+.s-card .val { font-size: calc(var(--ppt-body-size, 15px) + 9px); font-weight: 700; color: var(--rpt-navy); margin-bottom: 4px; }
+.s-card .val span { font-size: 13px; font-weight: 400; color: var(--rpt-gray); margin-left: 4px; }
+.s-card .desc { font-size: 12px; color: var(--rpt-gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-card.s-card-warn .val { color: var(--rpt-orange); }
 /* 平均分合并卡片：左侧平均分，右侧并排 实考人数 / 缺考人数 / 最高分 / 最低分，通栏占满 */
 .s-card.s-card-avg { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 15px 20px; }
-.s-card-avg .s-avg-main { display: flex; flex-direction: column; justify-content: center; padding-right: 18px; border-right: 1px solid #E5E0D8; min-width: 112px; flex-shrink: 0; }
+.s-card-avg .s-avg-main { display: flex; flex-direction: column; justify-content: center; padding-right: 18px; border-right: 1px solid var(--rpt-border); min-width: 112px; flex-shrink: 0; }
 .s-card-avg .s-avg-main .lab { margin-bottom: 4px; }
 .s-card-avg .s-avg-main .val { font-size: calc(var(--ppt-body-size, 15px) + 14px); margin-bottom: 0; }
 .s-card-avg .s-avg-subs { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
@@ -148,96 +154,101 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 .s-card-avg .s-sub .lab { font-size: 12.5px; margin-bottom: 3px; white-space: nowrap; }
 .s-card-avg .s-sub .val { font-size: calc(var(--ppt-body-size, 15px) + 2px); margin-bottom: 0; white-space: nowrap; }
 .s-card-avg .s-sub .val span { font-size: 12px; }
-.s-dark-card { background: #1B4332; border-radius: 6px; padding: 24px 28px; color: #fff; display: flex; flex-direction: column; min-height: 0; }
-.s-dark-card .lab { color: #D4A35A; font-size: calc(var(--ppt-body-size, 15px) + 2px); font-weight: 700; margin-bottom: 16px; letter-spacing: 1px; flex-shrink: 0; }
+/* 分析内容卡：浅蓝底 + 藏蓝内容标题 + 深灰正文（原墨绿深色卡改为浅色） */
+.s-dark-card { background: var(--rpt-blue-pale); border: 1px solid var(--rpt-blue-soft); border-radius: 10px; padding: 24px 28px; color: var(--rpt-ink); display: flex; flex-direction: column; min-height: 0; }
+.s-dark-card .lab { color: var(--rpt-navy); font-size: calc(var(--ppt-body-size, 15px) + 2px); font-weight: 700; margin-bottom: 16px; letter-spacing: 1px; flex-shrink: 0; }
 .s-dark-card .content { flex: 1; font-size: var(--ppt-body-size, 15px); line-height: 1.8; overflow-y: auto; }
 .s-dark-card .content p { margin: 0 0 12px; }
-.s-dark-card .content b { color: #D4A35A; }
+.s-dark-card .content b { color: var(--rpt-navy); }
 .s-split { display: flex; gap: 24px; flex: 1; min-height: 0; }
 /* 内容页双栏槽位：按页配置可切换「左图右文 / 上图下文」 */
-.slot-a { flex: 1.2; min-width: 0; min-height: 0; overflow: hidden; background: #fff; border: 1px solid #E5E0D8; border-radius: 6px; padding: 16px; }
+.slot-a { flex: 1.2; min-width: 0; min-height: 0; overflow: hidden; background: #fff; border: 1px solid var(--rpt-line); border-radius: 10px; padding: 16px; }
 .slot-b { flex: 0.8; display: flex; flex-direction: column; min-height: 0; }
 .slot-b > .s-dark-card { flex: 1; min-height: 0; }
 .vsplit .slot-a { flex: 0 0 auto; }
 .vsplit .slot-b { flex: 1 1 auto; }
 .img-center { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .img-center img { margin: 0; }
-.s-left { flex: 1.2; background: #fff; border-radius: 6px; border: 1px solid #E5E0D8; padding: 16px; display: flex; flex-direction: column; min-height: 0; }
+.s-left { flex: 1.2; background: #fff; border-radius: 10px; border: 1px solid var(--rpt-line); padding: 16px; display: flex; flex-direction: column; min-height: 0; }
 .s-right { flex: 0.8; display: flex; flex-direction: column; min-height: 0; }
 .chart-img { width: 100%; height: 310px; object-fit: contain; }
-.chart-cap { text-align: center; font-size: var(--chart-cap-size, 17px); color: #6B7280; margin-top: 8px; }
-.s-footer { display: flex; justify-content: space-between; border-top: 1px solid #D1D5DB; padding-top: 10px; margin-top: 16px; font-size: 13px; color: #9CA3AF; flex-shrink: 0; }
+.chart-cap { text-align: center; font-size: var(--chart-cap-size, 17px); color: var(--rpt-gray); margin-top: 8px; }
+.s-footer { display: flex; justify-content: space-between; border-top: 1px solid var(--rpt-line); padding-top: 10px; margin-top: 16px; font-size: 13px; color: var(--rpt-gray); flex-shrink: 0; }
 .c-header { display: flex; justify-content: space-between; align-items: center; }
 .c-logo { display: flex; align-items: center; gap: 12px; }
-.c-logo-icon { width: 40px; height: 40px; background: #F4F1E9; color: #1B4332; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; border-radius: 4px; }
+.c-logo-icon { width: 40px; height: 40px; background: var(--rpt-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; border-radius: 4px; }
 .c-logo-text { font-size: 20px; font-weight: 700; letter-spacing: 2px; }
-.c-logo-text span { display: block; font-size: 11px; font-weight: 400; color: #9CA3AF; letter-spacing: 1px; margin-top: 2px; }
-.c-internal { font-size: 13px; color: #6B7280; letter-spacing: 1px; }
-.c-main { margin-top: 110px; }
-.c-tag { color: #D4A35A; font-size: 15px; font-weight: 700; letter-spacing: 2px; display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-.c-tag span { width: 40px; height: 1px; background: #D4A35A; }
-.c-main h1 { font-size: calc(var(--ppt-title-size, 38px) + 18px); line-height: 1.2; margin: 0 0 24px; font-weight: 800; }
-.c-main h1 .gold { color: #D4A35A; }
-.c-main p { font-size: 18px; color: #9CA3AF; margin: 0; }
-.c-footer { position: absolute; bottom: 70px; left: 80px; right: 80px; display: flex; gap: 60px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
-.c-info label { display: block; font-size: 13px; color: #6B7280; margin-bottom: 6px; }
-.c-info div { font-size: 16px; font-weight: 500; }
-.c-deco { position: absolute; right: 80px; bottom: 0; display: flex; align-items: flex-end; gap: 6px; height: 350px; }
-.c-deco .bar { width: 12px; background: #D4A35A; border-radius: 2px 2px 0 0; opacity: 0.6; }
+.c-logo-text span { display: block; font-size: 11px; font-weight: 400; color: var(--rpt-gray); letter-spacing: 1px; margin-top: 2px; }
+.c-internal { font-size: 13px; color: var(--rpt-gray); letter-spacing: 1px; }
+.c-main { margin-top: 110px; margin-left: 26px; }
+.c-tag { color: var(--rpt-orange); font-size: 15px; font-weight: 700; letter-spacing: 2px; display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.c-tag span { width: 40px; height: 2px; background: var(--rpt-orange); }
+.c-main h1 { font-size: calc(var(--ppt-title-size, 38px) + 18px); line-height: 1.2; margin: 0 0 24px; font-weight: 800; color: var(--rpt-navy); }
+.c-main h1 .gold { color: var(--rpt-orange); }
+.c-main p { font-size: 18px; color: var(--rpt-gray); margin: 0; }
+.c-footer { position: absolute; bottom: 70px; left: 80px; right: 80px; display: flex; gap: 60px; border-top: 1px solid var(--rpt-blue-soft); padding-top: 20px; }
+.c-info label { display: block; font-size: 13px; color: var(--rpt-gray); margin-bottom: 6px; }
+.c-info div { font-size: 16px; font-weight: 500; color: var(--rpt-navy); }
+/* 封面右侧柱形装饰：藏蓝 / 浅蓝 / 橙三色交替 */
+.c-deco { position: absolute; right: 80px; bottom: 0; display: flex; align-items: flex-end; gap: 8px; height: 350px; }
+.c-deco .bar { width: 14px; background: var(--rpt-navy); border-radius: 2px 2px 0 0; }
+.c-deco .bar:nth-child(3n+2) { background: var(--rpt-blue-soft); }
+.c-deco .bar:nth-child(5n) { background: var(--rpt-orange); }
 .c-deco .bar:nth-child(1) { height: 20%; } .c-deco .bar:nth-child(2) { height: 30%; } .c-deco .bar:nth-child(3) { height: 25%; } .c-deco .bar:nth-child(4) { height: 45%; } .c-deco .bar:nth-child(5) { height: 50%; } .c-deco .bar:nth-child(6) { height: 40%; } .c-deco .bar:nth-child(7) { height: 60%; } .c-deco .bar:nth-child(8) { height: 75%; } .c-deco .bar:nth-child(9) { height: 90%; } .c-deco .bar:nth-child(10){ height: 80%; } .c-deco .bar:nth-child(11){ height: 100%; }
-.c-bottom-left { position: absolute; bottom: 30px; left: 80px; font-size: 14px; color: #6B7280; }
-.toc-list { display: flex; flex-direction: column; gap: 16px; margin-top: 30px; flex: 1; }
-.toc-item { display: flex; align-items: center; background: #fff; padding: 24px 30px; border-radius: 6px; border: 1px solid #E5E0D8; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
-.toc-num { font-size: 32px; font-weight: 800; color: #D4A35A; width: 70px; font-family: Georgia, serif; }
-.toc-title { font-size: 22px; font-weight: 600; color: #1F2937; flex: 1; }
-.toc-desc { font-size: 15px; color: #9CA3AF; }
-.slide-end { background: #152A28; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
-.slide-end h1 { font-size: 48px; font-weight: 800; letter-spacing: 4px; margin: 0 0 20px; }
-.slide-end p { font-size: 18px; color: #9CA3AF; margin: 0; }
+.c-bottom-left { position: absolute; bottom: 30px; left: 80px; font-size: 14px; color: var(--rpt-gray); }
+.toc-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; flex: 1; }
+.toc-item { display: flex; align-items: center; background: #fff; padding: 16px 0; border-bottom: 1px solid var(--rpt-line); border-radius: 0; }
+.toc-num { font-size: 22px; font-weight: 800; color: #fff; background: var(--rpt-navy); width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 2px; flex-shrink: 0; }
+.toc-title { font-size: 22px; font-weight: 700; color: var(--rpt-navy); width: 250px; margin-left: 26px; flex-shrink: 0; }
+.toc-desc { font-size: 15px; color: var(--rpt-gray); }
+.slide-end { background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--rpt-navy); }
+.slide-end::before { content: ''; position: absolute; top: 280px; left: 50%; transform: translateX(-50%); width: 230px; height: 2px; background: var(--rpt-navy); }
+.slide-end h1 { font-size: 48px; font-weight: 800; letter-spacing: 4px; margin: 0 0 20px; color: var(--rpt-navy); }
+.slide-end p { font-size: 18px; color: var(--rpt-gray); margin: 0; }
 
 /* 表单样式 */
 .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 16px; }
 .form-group { display: flex; flex-direction: column; gap: 6px; }
-.form-group label { font-size: 13px; font-weight: 600; color: #38456b; }
-.form-group input { padding: 10px 12px; border: 1px solid #dbe2f0; border-radius: 8px; font-size: 13.5px; outline: none; }
-.form-group input:focus { border-color: #4f7cff; box-shadow: 0 0 0 3px rgba(79,124,255,.1); }
+.form-group label { font-size: 13px; font-weight: 600; color: #2B2F36; }
+.form-group input { padding: 10px 12px; border: 1px solid #D8E1EF; border-radius: 8px; font-size: 13.5px; outline: none; }
+.form-group input:focus { border-color: #1E3C72; box-shadow: 0 0 0 3px rgba(79,124,255,.1); }
 .ppt-font-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-.ppt-font-table th { background: #f7f9ff; color: #38456b; font-weight: 600; padding: 8px 8px; text-align: left; border-bottom: 1px solid #e3e8f2; white-space: nowrap; }
-.ppt-font-table td { padding: 8px 8px; border-bottom: 1px solid #f0f3fa; white-space: nowrap; }
-.ppt-font-table input { width: 62px; padding: 5px 6px; border: 1px solid #dbe2f0; border-radius: 6px; outline: none; text-align: center; }
-.ppt-font-table input:focus { border-color: #4f7cff; }
+.ppt-font-table th { background: #F7FAFD; color: #2B2F36; font-weight: 600; padding: 8px 8px; text-align: left; border-bottom: 1px solid #EFF0F1; white-space: nowrap; }
+.ppt-font-table td { padding: 8px 8px; border-bottom: 1px solid #EFF0F1; white-space: nowrap; }
+.ppt-font-table input { width: 62px; padding: 5px 6px; border: 1px solid #D8E1EF; border-radius: 6px; outline: none; text-align: center; }
+.ppt-font-table input:focus { border-color: #1E3C72; }
 .ppt-font-table input.ppt-ctitle-text { width: 150px; text-align: left; }
-.ppt-font-table select { padding: 5px 6px; border: 1px solid #dbe2f0; border-radius: 6px; outline: none; background: #fff; font-size: 12px; }
-.ppt-font-table select:focus { border-color: #4f7cff; }
+.ppt-font-table select { padding: 5px 6px; border: 1px solid #D8E1EF; border-radius: 6px; outline: none; background: #fff; font-size: 12px; }
+.ppt-font-table select:focus { border-color: #1E3C72; }
 /* 图表字号比例设置条 */
-.chart-ratio-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 4px 0 4px; padding: 10px 12px; background: #f7f9ff; border: 1px solid #e6ecfa; border-radius: 8px; font-size: 12.5px; color: #54608a; }
-.chart-ratio-bar .crb-title { font-weight: 600; color: #38456b; }
+.chart-ratio-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 4px 0 4px; padding: 10px 12px; background: #F7FAFD; border: 1px solid #DEEAF7; border-radius: 8px; font-size: 12.5px; color: #6B7280; }
+.chart-ratio-bar .crb-title { font-weight: 600; color: #2B2F36; }
 .chart-ratio-bar label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.chart-ratio-bar input { width: 62px; padding: 5px 6px; border: 1px solid #dbe2f0; border-radius: 6px; outline: none; text-align: center; font-size: 12.5px; }
-.chart-ratio-bar input:focus { border-color: #4f7cff; }
-.chart-ratio-bar .crb-reset { padding: 5px 10px; border: 1px solid #dbe2f0; background: #fff; border-radius: 6px; color: #54608a; font-size: 12.5px; cursor: pointer; }
-.chart-ratio-bar .crb-reset:hover { border-color: #4f7cff; color: #4f7cff; }
-.chart-ratio-bar .crb-hint { flex-basis: 100%; color: #7b86a3; line-height: 1.7; }
+.chart-ratio-bar input { width: 62px; padding: 5px 6px; border: 1px solid #D8E1EF; border-radius: 6px; outline: none; text-align: center; font-size: 12.5px; }
+.chart-ratio-bar input:focus { border-color: #1E3C72; }
+.chart-ratio-bar .crb-reset { padding: 5px 10px; border: 1px solid #D8E1EF; background: #fff; border-radius: 6px; color: #6B7280; font-size: 12.5px; cursor: pointer; }
+.chart-ratio-bar .crb-reset:hover { border-color: #1E3C72; color: #1E3C72; }
+.chart-ratio-bar .crb-hint { flex-basis: 100%; color: #6B7280; line-height: 1.7; }
 /* 临界生分析：一个分数段一张表格，同班学生「班级」单元格纵向合并 */
 .crit-seg { margin-bottom: 22px; }
 .crit-seg:last-child { margin-bottom: 0; }
-.crit-seg-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 14px; font-weight: 700; color: #1F2937; margin-bottom: 10px; }
-.crit-seg-head .crit-range { font-size: 12px; font-weight: 500; color: #7f89a6; background: #f4f6fb; border: 1px solid #e6ecfa; border-radius: 10px; padding: 2px 9px; }
-.crit-seg-head .crit-num { font-size: 12.5px; font-weight: 600; color: #4f7cff; background: #eef2ff; border-radius: 10px; padding: 2px 10px; }
+.crit-seg-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 14px; font-weight: 700; color: #1E3C72; margin-bottom: 10px; }
+.crit-seg-head .crit-range { font-size: 12px; font-weight: 500; color: #6B7280; background: #F7FAFD; border: 1px solid #DEEAF7; border-radius: 10px; padding: 2px 9px; }
+.crit-seg-head .crit-num { font-size: 12.5px; font-weight: 600; color: #1E3C72; background: #DEEAF7; border-radius: 10px; padding: 2px 10px; }
 .crit-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-.crit-table th { background: #f7f9ff; color: #38456b; font-weight: 600; font-size: 12px; padding: 7px 10px; border: 1px solid #e3e8f2; text-align: center; white-space: nowrap; }
-.crit-table td { padding: 6px 10px; border: 1px solid #eef2fa; white-space: nowrap; text-align: center; background: #fff; }
-.crit-table td.crit-class { background: #fbfcff; font-weight: 600; color: #2b3a67; text-align: left; vertical-align: middle; border-right: 1px solid #e3e8f2; }
-.crit-table td.crit-class span { font-weight: 400; color: #7f89a6; font-size: 11px; margin-left: 3px; }
-.crit-table td.crit-name { text-align: left; font-weight: 500; color: #2b3a67; }
-.crit-table tr.crit-trunc td { background: #fcfdff; color: #9aa5c0; font-size: 11.5px; }
-.crit-empty { padding: 14px; text-align: center; color: #9aa5c0; font-size: 12.5px; background: #fcfdff; border: 1px dashed #e3e8f2; border-radius: 8px; }
+.crit-table th { background: #1E3C72; color: #fff; font-weight: 600; font-size: 12px; padding: 7px 10px; border: 1px solid #2E5A9C; text-align: center; white-space: nowrap; }
+.crit-table td { padding: 6px 10px; border: 1px solid #EFF0F1; white-space: nowrap; text-align: center; background: #fff; }
+.crit-table td.crit-class { background: #F7FAFD; font-weight: 600; color: #1E3C72; text-align: left; vertical-align: middle; border-right: 1px solid #EFF0F1; }
+.crit-table td.crit-class span { font-weight: 400; color: #6B7280; font-size: 11px; margin-left: 3px; }
+.crit-table td.crit-name { text-align: left; font-weight: 500; color: #1E3C72; }
+.crit-table tr.crit-trunc td { background: #FFFFFF; color: #9AA5B1; font-size: 11.5px; }
+.crit-empty { padding: 14px; text-align: center; color: #9AA5B1; font-size: 12.5px; background: #FFFFFF; border: 1px dashed #EFF0F1; border-radius: 8px; }
 /* 临界生卡片模式 */
 .crit-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.crit-card { background: #fff; border: 1px solid #e3e8f2; border-radius: 10px; padding: 12px 14px; }
-.crit-card-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 700; color: #2b3a67; margin-bottom: 8px; }
-.crit-card-num { font-size: 12px; font-weight: 500; color: #7b86a3; background: #f4f6fb; border-radius: 10px; padding: 1px 8px; }
-.crit-card-names { font-size: 13px; color: #38456b; line-height: 1.9; word-break: break-all; }
+.crit-card { background: #fff; border: 1px solid #DEEAF7; border-radius: 10px; padding: 12px 14px; }
+.crit-card-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 700; color: #1E3C72; margin-bottom: 8px; }
+.crit-card-num { font-size: 12px; font-weight: 600; color: #1E3C72; background: #DEEAF7; border-radius: 10px; padding: 1px 8px; }
+.crit-card-names { font-size: 13px; color: #2B2F36; line-height: 1.9; word-break: break-all; }
 /* 卡片模式：PPT 紧凑样式 */
 .crit-cards.compact { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
 .crit-cards.compact .crit-card { padding: 8px 10px; border-radius: 6px; }
@@ -247,23 +258,23 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 .stat-card .val small.note { margin-left: 2px; font-size: 11px; }
 /* 数据分析页：平均分合并卡片（实考/缺考/最高/最低并入同一张卡，通栏显示） */
 .stat-card.stat-avg { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; }
-.stat-avg .sta-avg-main { padding-right: 18px; border-right: 1px solid #dfe7fb; flex-shrink: 0; min-width: 100px; }
-.stat-avg .sta-avg-main .lab { font-size: 12.5px; color: #7b86a3; margin-bottom: 5px; }
-.stat-avg .sta-avg-main .val { font-size: 26px; font-weight: 700; color: #2b3a67; line-height: 1.2; }
-.stat-avg .sta-avg-main .val small { font-size: 12px; font-weight: 500; color: #8b95b3; margin-left: 3px; }
+.stat-avg .sta-avg-main { padding-right: 18px; border-right: 1px solid #BFD5EE; flex-shrink: 0; min-width: 100px; }
+.stat-avg .sta-avg-main .lab { font-size: 12.5px; color: #6B7280; margin-bottom: 5px; }
+.stat-avg .sta-avg-main .val { font-size: 26px; font-weight: 700; color: #1E3C72; line-height: 1.2; }
+.stat-avg .sta-avg-main .val small { font-size: 12px; font-weight: 500; color: #6B7280; margin-left: 3px; }
 .stat-avg .sta-avg-subs { flex: 1; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .stat-avg .sta-sub { flex: 1; min-width: 78px; }
-.stat-avg .sta-sub .lab { font-size: 12px; color: #7b86a3; margin-bottom: 3px; }
-.stat-avg .sta-sub .val { font-size: 17px; font-weight: 700; color: #2b3a67; white-space: nowrap; }
-.stat-avg .sta-sub .val small { font-size: 11px; font-weight: 500; color: #8b95b3; margin-left: 2px; }
+.stat-avg .sta-sub .lab { font-size: 12px; color: #6B7280; margin-bottom: 3px; }
+.stat-avg .sta-sub .val { font-size: 17px; font-weight: 700; color: #1E3C72; white-space: nowrap; }
+.stat-avg .sta-sub .val small { font-size: 11px; font-weight: 500; color: #6B7280; margin-left: 2px; }
 /* 临界生显示设置（按分数段单独配置） */
-.cd-row { border: 1px solid #e9eef9; border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; background: #fcfdff; }
+.cd-row { border: 1px solid #EFF0F1; border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; background: #FFFFFF; }
 .cd-row:last-child { margin-bottom: 0; }
 .cd-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.cd-head .cd-name { font-size: 13.5px; color: #2b3a67; }
+.cd-head .cd-name { font-size: 13.5px; color: #1E3C72; }
 .cd-style-wrap { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-.cd-style-wrap label { font-size: 13px; color: #38456b; font-weight: 500; }
-.cd-style-wrap select { padding: 5px 8px; border: 1px solid #dbe2f0; border-radius: 6px; font-size: 13px; outline: none; background: #fff; }
+.cd-style-wrap label { font-size: 13px; color: #2B2F36; font-weight: 500; }
+.cd-style-wrap select { padding: 5px 8px; border: 1px solid #D8E1EF; border-radius: 6px; font-size: 13px; outline: none; background: #fff; }
 .cd-fields { margin-top: 10px; }
 .cd-fields label { padding: 6px 12px; font-size: 13px; }
 /* PPT 幻灯片内使用的紧凑样式 */
@@ -561,7 +572,14 @@ const state = {
 const LINE_KEYS = ['full', 'excellent', 'good', 'pass', 'low'];
 const OP_LIST = ['>=', '>', '<=', '<'];
 const OP_TEXT = { '>=':'≥', '>':'>', '<=':'≤', '<':'<' };
-const COLORS = ['#4f7cff', '#ff8a3d', '#42c9a3', '#f25f7a', '#9b6cff', '#ffd54f', '#20b2d8', '#e76f51', '#2a9d8f', '#a0d468'];
+/* 主题配色（参考《初中数学考试成绩分析报告》）：藏蓝主色 + 橙强调 + 浅蓝辅助，图表 / 表格 / 报告共用 */
+const THEME = {
+  navy:'#1E3C72', navyDeep:'#17305B', navyLight:'#4E7BC4', blueMid:'#7BA0D0',
+  orange:'#EA580C', orangeSoft:'#D96A2E', blueSoft:'#DEEAF7', bluePale:'#F7FAFD',
+  ink:'#2B2F36', gray:'#6B7280', line:'#EFF0F1', white:'#FFFFFF'
+};
+/* 堆叠图等多系列：以藏蓝—橙—浅蓝为主的同色系序列 */
+const COLORS = ['#1E3C72', '#D96A2E', '#7BA0D0', '#EA580C', '#DEEAF7', '#2E5A9C', '#F0A875', '#A9C4E8', '#17305B', '#C7DAF1'];
 
 /* 学科总体分析可显示指标 */
 const OVERALL_METRIC_DEFS = [
@@ -578,11 +596,11 @@ const OVERALL_METRIC_DEFS = [
 ];
 /* 比率分析可显示指标 */
 const RATE_METRIC_DEFS = [
-  { key:'full', label:'满分率', color:'#4f7cff' },
-  { key:'exc',  label:'优秀率', color:'#ff8a3d' },
-  { key:'good', label:'良好率', color:'#9b6cff' },
-  { key:'pass', label:'及格率', color:'#42c9a3' },
-  { key:'low',  label:'低分率', color:'#f25f7a' }
+  { key:'full', label:'满分率', color:'#1E3C72' },
+  { key:'exc',  label:'优秀率', color:'#D96A2E' },
+  { key:'good', label:'良好率', color:'#4E7BC4' },
+  { key:'pass', label:'及格率', color:'#7BA0D0' },
+  { key:'low',  label:'低分率', color:'#EA580C' }
 ];
 /* 临界生列表模式可显示字段 */
 const CRIT_FIELD_DEFS = [
@@ -1220,11 +1238,11 @@ function renderAnalysisView(a){
   const toolbarHtml = `
     <div class="rich-toolbar">
       <button type="button" title="加粗" onclick="formatText('bold')"><b>B</b></button>
-      <button type="button" class="color-btn" style="background:#f25f7a;" title="红色" onclick="formatText('foreColor', '#f25f7a')"></button>
-      <button type="button" class="color-btn" style="background:#4f7cff;" title="蓝色" onclick="formatText('foreColor', '#4f7cff')"></button>
-      <button type="button" class="color-btn" style="background:#42c9a3;" title="绿色" onclick="formatText('foreColor', '#42c9a3')"></button>
-      <button type="button" class="color-btn" style="background:#e76f51;" title="橙色" onclick="formatText('foreColor', '#e76f51')"></button>
-      <button type="button" style="margin-left:auto;color:#9aa5c0;" onclick="formatText('removeFormat')">清除格式</button>
+      <button type="button" class="color-btn" style="background:#EA580C;" title="橙色" onclick="formatText('foreColor', '#EA580C')"></button>
+      <button type="button" class="color-btn" style="background:#1E3C72;" title="藏蓝" onclick="formatText('foreColor', '#1E3C72')"></button>
+      <button type="button" class="color-btn" style="background:#D96A2E;" title="橙棕" onclick="formatText('foreColor', '#D96A2E')"></button>
+      <button type="button" class="color-btn" style="background:#4E7BC4;" title="浅蓝" onclick="formatText('foreColor', '#4E7BC4')"></button>
+      <button type="button" style="margin-left:auto;color:#9AA5B1;" onclick="formatText('removeFormat')">清除格式</button>
     </div>`;
 
   const ovEl = document.createElement('div'); ovEl.className = 'panel';
@@ -1234,7 +1252,7 @@ function renderAnalysisView(a){
     <div class="stat-cards">
       ${overallCardsHtml(a)}
     </div>
-    <div style="margin-top:12px;font-size:12.5px;color:#7b86a3;line-height:1.8">
+    <div style="margin-top:12px;font-size:12.5px;color:#6B7280;line-height:1.8">
       分数线：满分 ${OP_TEXT[L.full.op]} ${L.full.value} 分；优秀 ${OP_TEXT[L.excellent.op]} ${L.excellent.value} 分；良好 ${OP_TEXT[L.good.op]} ${L.good.value} 分；及格 ${OP_TEXT[L.pass.op]} ${L.pass.value} 分；低分 ${OP_TEXT[L.low.op]} ${L.low.value} 分。全部 ${a.total} 人，实考 ${a.n} 人，缺考 ${a.absent} 人。
     </div>
     <div class="rich-editor-wrap">${toolbarHtml}<div class="editable" contenteditable="true" data-key="overview">${state.texts.overview}</div></div>`;
@@ -1342,8 +1360,8 @@ function buildSection(title, blocks){
   const el = document.createElement('div'); el.className = 'panel';
   let inner = `<div class="panel-title">${title}</div>`;
   blocks.forEach(b => {
-    if (b.type === 'subtitle'){ inner += `<div style="font-size:14px;font-weight:700;color:#4f7cff;margin:16px 0 10px;padding-left:4px;border-left:3px solid #4f7cff">${b.text}</div>`; }
-    else if (b.type === 'table'){ inner += `<div style="font-size:12.5px;font-weight:600;color:#54608a;margin:8px 0 6px">${b.title}</div><div style="overflow:auto;margin-bottom:10px">${b.html}</div>`; }
+    if (b.type === 'subtitle'){ inner += `<div style="font-size:14px;font-weight:700;color:#1E3C72;margin:16px 0 10px;padding-left:10px;border-left:3px solid #EA580C">${b.text}</div>`; }
+    else if (b.type === 'table'){ inner += `<div style="font-size:12.5px;font-weight:600;color:#1E3C72;margin:8px 0 6px">${b.title}</div><div style="overflow:auto;margin-bottom:10px">${b.html}</div>`; }
     else if (b.type === 'chart'){ inner += `<div class="chart-box"><div class="chart-title">${b.title}</div><div id="${b.id}" class="chart" style="height:${b.height}px"></div></div>`; }
     else if (b.type === 'rich-text'){ inner += `<div class="rich-editor-wrap">${b.toolbar}<div class="editable" contenteditable="true" data-key="${b.key}">${state.texts[b.key] || ''}</div></div>`; }
     else if (b.type === 'custom'){ inner += b.html; }
@@ -1358,15 +1376,15 @@ function buildYoyTable(a) {
     if (vLast === 0) return '';
     const diff = vThis - vLast;
     // 上涨红色，下降绿色
-    if (diff > 0) return `<span style="color:#e05555;font-size:12px;margin-left:6px;">↑${isPercent ? fmtPct(diff)+'%' : fmtNum(diff)}</span>`;
-    if (diff < 0) return `<span style="color:#2fa885;font-size:12px;margin-left:6px;">↓${isPercent ? fmtPct(Math.abs(diff))+'%' : fmtNum(Math.abs(diff))}</span>`;
-    return `<span style="color:#9CA3AF;font-size:12px;margin-left:6px;">-</span>`;
+    if (diff > 0) return `<span style="color:#1E3C72;font-size:12px;margin-left:6px;">↑${isPercent ? fmtPct(diff)+'%' : fmtNum(diff)}</span>`;
+    if (diff < 0) return `<span style="color:#EA580C;font-size:12px;margin-left:6px;">↓${isPercent ? fmtPct(Math.abs(diff))+'%' : fmtNum(Math.abs(diff))}</span>`;
+    return `<span style="color:#6B7280;font-size:12px;margin-left:6px;">-</span>`;
   };
 
   return `<table class="res-table"><thead><tr><th>年份</th><th>平均分</th><th>优秀率</th><th>及格率</th></tr></thead><tbody>
     <tr><td class="row-name">前年</td><td>${fmtNum(a.statsYearBefore.mean)}</td><td>${format(a.statsYearBefore.excRate)}</td><td>${format(a.statsYearBefore.passRate)}</td></tr>
     <tr><td class="row-name">去年</td><td>${fmtNum(a.statsLastYear.mean)}</td><td>${format(a.statsLastYear.excRate)}</td><td>${format(a.statsLastYear.passRate)}</td></tr>
-    <tr style="background:#f2f7ff">
+    <tr style="background:#DEEAF7;color:#1E3C72;font-weight:600">
       <td class="row-name">今年</td>
       <td><b>${fmtNum(a.statsThisYear.mean)}</b>${calcDiff(a.statsThisYear.mean, a.statsLastYear.mean, false)}</td>
       <td><b>${format(a.statsThisYear.excRate)}</b>${calcDiff(a.statsThisYear.excRate, a.statsLastYear.excRate, true)}</td>
@@ -1381,7 +1399,7 @@ function buildRateClassTable(a){
   if (!cols.length) return '<div class="empty" style="padding:24px">未勾选任何比率指标，请到「分析设置」中勾选</div>';
   let html = '<table class="res-table"><thead><tr><th>班级</th><th>实考</th>' + cols.map(d => `<th>${d.label}</th>`).join('') + '</tr></thead><tbody>';
   a.classes.forEach(c => { html += `<tr><td class="row-name">${esc(c.name)}</td><td>${c.n}</td>` + cols.map(d => `<td>${fmtPct(c[d.key + 'Rate'])}%</td>`).join('') + '</tr>'; });
-  html += `<tr style="background:#f2f7ff"><td class="row-name">全体</td><td>${a.n}</td>` + cols.map(d => `<td><b>${fmtPct(a[d.key + 'Rate'])}%</b></td>`).join('') + '</tr>';
+  html += `<tr style="background:#DEEAF7;color:#1E3C72;font-weight:600"><td class="row-name">全体</td><td>${a.n}</td>` + cols.map(d => `<td><b>${fmtPct(a[d.key + 'Rate'])}%</b></td>`).join('') + '</tr>';
   html += '</tbody></table>'; return html;
 }
 
@@ -1532,12 +1550,12 @@ function scaleChartFontsForPPT(option, scale){
 }
 function chartOptions(a){
   const opts = {}; const classNames = a.classes.map(c => c.name);
-  const axisStyle = { axisLabel: { color: '#6B7280', fontSize: 11 }, axisLine: { lineStyle: { color: '#E5E7EB' } }, axisTick: { show: false } };
-  const splitLineStyle = { lineStyle: { color: '#F3F4F6', type: 'dashed' } };
+  const axisStyle = { axisLabel: { color: THEME.ink, fontSize: 11 }, axisLine: { lineStyle: { color: THEME.blueSoft } }, axisTick: { show: false } };
+  const splitLineStyle = { lineStyle: { color: THEME.line, type: 'dashed' } };
 
   if (a.indicators.segment) {
-    opts.chart_dist = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, grid: { left: 50, right: 24, top: 66, bottom: 60, containLabel: true }, xAxis: { type: 'category', data: a.segs.map(s => s.name), ...axisStyle }, yAxis: { type: 'value', name: '人数', nameTextStyle: { color: '#9CA3AF', fontSize: 11 }, ...axisStyle, splitLine: splitLineStyle }, series: [{ name: '人数', type: 'bar', barWidth: '40%', itemStyle: { color: '#2D6A4F', borderRadius: [4, 4, 0, 0] }, data: a.segTotal, label: { show: true, position: 'top', color: '#4B5563', fontSize: 11 } }] };
-    opts.chart_seg_class = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, legend: { bottom: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11, color: '#4B5563' }, type: 'scroll' }, grid: { left: 50, right: 24, top: 54, bottom: 88, containLabel: true }, xAxis: { type: 'category', data: classNames, ...axisStyle }, yAxis: { type: 'value', name: '人数', ...axisStyle, splitLine: splitLineStyle }, series: a.segs.map((seg, i) => ({ name: seg.name, type: 'bar', stack: 'total', barWidth: '46%', itemStyle: { color: COLORS[i % COLORS.length] }, data: a.segByClass.map(c => c.counts[i]) })) };
+    opts.chart_dist = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, grid: { left: 50, right: 24, top: 66, bottom: 60, containLabel: true }, xAxis: { type: 'category', data: a.segs.map(s => s.name), ...axisStyle }, yAxis: { type: 'value', name: '人数', nameTextStyle: { color: THEME.gray, fontSize: 11 }, ...axisStyle, splitLine: splitLineStyle }, series: [{ name: '人数', type: 'bar', barWidth: '40%', itemStyle: { color: THEME.orangeSoft, borderRadius: [4, 4, 0, 0] }, data: a.segTotal, label: { show: true, position: 'top', color: THEME.ink, fontSize: 11 } }] };
+    opts.chart_seg_class = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, legend: { bottom: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11, color: THEME.ink }, type: 'scroll' }, grid: { left: 50, right: 24, top: 54, bottom: 88, containLabel: true }, xAxis: { type: 'category', data: classNames, ...axisStyle }, yAxis: { type: 'value', name: '人数', ...axisStyle, splitLine: splitLineStyle }, series: a.segs.map((seg, i) => ({ name: seg.name, type: 'bar', stack: 'total', barWidth: '46%', itemStyle: { color: COLORS[i % COLORS.length] }, data: a.segByClass.map(c => c.counts[i]) })) };
   }
 
   if (a.indicators.rate) {
@@ -1549,28 +1567,28 @@ function chartOptions(a){
         rateSeries[0].markLine = { silent: true, symbol: ['none', 'none'], data: rateCols.map((d, i) => ({
           yAxis: +a[d.key + 'Rate'].toFixed(4),
           lineStyle: { color: d.color, type: 'dashed', width: 1.5, opacity: 0.9 },
-          label: { show: true, position: markLinePositions[i % markLinePositions.length], color: d.color, fontSize: 11, backgroundColor: '#fff', padding: [4, 6], borderRadius: 3, formatter: `全体${d.label} ${fmtPct(a[d.key + 'Rate'])}%` }
+          label: { show: true, position: markLinePositions[i % markLinePositions.length], color: d.color, fontSize: 11, backgroundColor: THEME.white, padding: [4, 6], borderRadius: 3, formatter: `全体${d.label} ${fmtPct(a[d.key + 'Rate'])}%` }
         })) };
       }
-      opts.chart_rate = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmtPct(v) + '%' }, legend: { bottom: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11, color: '#4B5563' } }, grid: { left: 50, right: 24, top: 54, bottom: 78, containLabel: true }, xAxis: { type: 'category', data: classNames.length ? classNames : ['全体'], ...axisStyle }, yAxis: { type: 'value', max: 1, ...axisStyle, axisLabel: { color: '#6B7280', fontSize: 11, formatter: v => (v * 100).toFixed(0) + '%' }, splitLine: splitLineStyle }, series: rateSeries };
+      opts.chart_rate = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmtPct(v) + '%' }, legend: { bottom: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11, color: THEME.ink } }, grid: { left: 50, right: 24, top: 54, bottom: 78, containLabel: true }, xAxis: { type: 'category', data: classNames.length ? classNames : ['全体'], ...axisStyle }, yAxis: { type: 'value', max: 1, ...axisStyle, axisLabel: { color: THEME.ink, fontSize: 11, formatter: v => (v * 100).toFixed(0) + '%' }, splitLine: splitLineStyle }, series: rateSeries };
     }
   }
 
   if (a.indicators.avg) {
     opts.chart_avg = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => v == null ? '-' : fmtNum(v) + '分' }, grid: { left: 55, right: 72, top: 58, bottom: 58, containLabel: true }, xAxis: { type: 'category', data: classNames.length ? classNames : ['全体'], ...axisStyle }, yAxis: { type: 'value', ...axisStyle, splitLine: splitLineStyle }, series: [{
-      type: 'bar', barWidth: '40%', data: classNames.length ? a.classes.map(c => +c.mean.toFixed(2)) : [round2(a.mean)], itemStyle: { color: '#2D6A4F', borderRadius: [4, 4, 0, 0] }, label: { show: true, position: 'top', fontSize: 11, color: '#4B5563', formatter: p => fmtNum(p.value) },
-      markLine: { silent: true, symbol: ['none', 'none'], lineStyle: { color: '#D4A35A', type: 'dashed', width: 2 }, label: { show: true, position: 'end', formatter: fmtNum(a.mean), fontSize: 11, color: '#D4A35A', backgroundColor: '#fff', padding: [3, 5], borderRadius: 4, distance: [0, 5] }, data: [{ yAxis: a.mean }] }
+      type: 'bar', barWidth: '40%', data: classNames.length ? a.classes.map(c => +c.mean.toFixed(2)) : [round2(a.mean)], itemStyle: { color: THEME.navy, borderRadius: [4, 4, 0, 0] }, label: { show: true, position: 'top', fontSize: 11, color: THEME.ink, formatter: p => fmtNum(p.value) },
+      markLine: { silent: true, symbol: ['none', 'none'], lineStyle: { color: THEME.orange, type: 'dashed', width: 2 }, label: { show: true, position: 'end', formatter: fmtNum(a.mean), fontSize: 11, color: THEME.orange, backgroundColor: THEME.white, padding: [3, 5], borderRadius: 4, distance: [0, 5] }, data: [{ yAxis: a.mean }] }
     }] };
   }
 
   const tNames = a.typeRates.map(t => t.type);
   if (tNames.length) {
-    opts.chart_type = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmtPct(v) + '%' }, grid: { left: 40, right: 92, top: 46, bottom: 48, containLabel: true }, xAxis: { type: 'value', max: 1, ...axisStyle, axisLabel: { color: '#6B7280', fontSize: 11, formatter: v => (v * 100).toFixed(0) + '%' }, splitLine: splitLineStyle }, yAxis: { type: 'category', data: tNames, inverse: true, ...axisStyle }, series: [{ type: 'bar', barWidth: '52%', data: a.typeRates.map(t => +t.rate.toFixed(4)), itemStyle: { color: '#4f7cff', borderRadius: [0, 4, 4, 0] }, label: { show: true, position: 'right', fontSize: 11, color: '#4B5563', formatter: p => fmtPct(p.value) + '%' } }] };
+    opts.chart_type = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmtPct(v) + '%' }, grid: { left: 40, right: 92, top: 46, bottom: 48, containLabel: true }, xAxis: { type: 'value', max: 1, ...axisStyle, axisLabel: { color: THEME.ink, fontSize: 11, formatter: v => (v * 100).toFixed(0) + '%' }, splitLine: splitLineStyle }, yAxis: { type: 'category', data: tNames, inverse: true, ...axisStyle }, series: [{ type: 'bar', barWidth: '52%', data: a.typeRates.map(t => +t.rate.toFixed(4)), itemStyle: { color: THEME.navy, borderRadius: [0, 4, 4, 0] }, label: { show: true, position: 'right', fontSize: 11, color: THEME.ink, formatter: p => fmtPct(p.value) + '%' } }] };
   }
 
   const qNames = a.questionRates.map(q => q.qno);
   if (qNames.length) {
-    opts.chart_q = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: params => { const p = params[0]; const q = a.questionRates[p.dataIndex]; return `${q.qno}<br/>题型：${q.type}<br/>得分率：${fmtPct(q.rate)}%`; } }, grid: { left: 50, right: 24, top: 54, bottom: qNames.length > 15 ? 98 : 66, containLabel: true }, xAxis: { type: 'category', data: qNames, ...axisStyle, axisLabel: { color: '#6B7280', fontSize: 11, interval: 0, rotate: qNames.length > 15 ? 45 : 0 } }, yAxis: { type: 'value', max: 1, ...axisStyle, axisLabel: { color: '#6B7280', fontSize: 11, formatter: v => (v * 100).toFixed(0) + '%' }, splitLine: splitLineStyle }, series: [{ type: 'bar', barWidth: '50%', data: a.questionRates.map(q => +q.rate.toFixed(4)), itemStyle: { color: '#4f7cff', borderRadius: [3, 3, 0, 0] }, label: { show: true, position: 'top', fontSize: 11, color: '#4B5563', formatter: p => fmtPct(p.value) + '%' } }] };
+    opts.chart_q = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: params => { const p = params[0]; const q = a.questionRates[p.dataIndex]; return `${q.qno}<br/>题型：${q.type}<br/>得分率：${fmtPct(q.rate)}%`; } }, grid: { left: 50, right: 24, top: 54, bottom: qNames.length > 15 ? 98 : 66, containLabel: true }, xAxis: { type: 'category', data: qNames, ...axisStyle, axisLabel: { color: THEME.ink, fontSize: 11, interval: 0, rotate: qNames.length > 15 ? 45 : 0 } }, yAxis: { type: 'value', max: 1, ...axisStyle, axisLabel: { color: THEME.ink, fontSize: 11, formatter: v => (v * 100).toFixed(0) + '%' }, splitLine: splitLineStyle }, series: [{ type: 'bar', barWidth: '50%', data: a.questionRates.map(q => +q.rate.toFixed(4)), itemStyle: { color: THEME.navy, borderRadius: [3, 3, 0, 0] }, label: { show: true, position: 'top', fontSize: 11, color: THEME.ink, formatter: p => fmtPct(p.value) + '%' } }] };
   }
 
   return opts;
@@ -1876,7 +1894,7 @@ function buildSummaryText(a){
  * 实考人数 / 缺考人数 / 最高分 / 最低分 合并进「平均分」通栏卡片，不再单独占卡片 */
 function pptxOverallCards(a){
   const m = a.overallMetrics || {};
-  const card = (lab, val, unit, desc, color) => `<div class="s-card"><div class="line" style="background:${color}"></div><div class="lab">${lab}</div><div class="val">${val}${unit?`<span>${unit}</span>`:''}</div><div class="desc">${desc}</div></div>`;
+  const card = (lab, val, unit, desc, color, warn) => `<div class="s-card${warn ? ' s-card-warn' : ''}"><div class="line" style="background:${color}"></div><div class="lab">${lab}</div><div class="val">${val}${unit?`<span>${unit}</span>`:''}</div><div class="desc">${desc}</div></div>`;
   const cards = [];
   const subs = overallSubStats(a);
   let wide = false;
@@ -1885,14 +1903,14 @@ function pptxOverallCards(a){
       ? `<div class="s-avg-main"><div class="lab">平均分</div><div class="val">${fmtNum(a.mean)}<span>分</span></div></div>`
       : '';
     const subHtml = subs.map(s => `<div class="s-sub"><div class="lab">${s.label}</div><div class="val">${s.val}<span>${s.unit}</span></div></div>`).join('');
-    cards.push(`<div class="s-card s-card-avg"><div class="line" style="background:#2D6A4F"></div>${main}<div class="s-avg-subs">${subHtml}</div></div>`);
+    cards.push(`<div class="s-card s-card-avg"><div class="line" style="background:#1E3C72"></div>${main}<div class="s-avg-subs">${subHtml}</div></div>`);
     wide = true;
   }
-  if (m.full) cards.push(card('满分率', fmtPct(a.fullRate), '%', `满分线 ${OP_TEXT[a.lines.full.op]} ${a.lines.full.value} · ${a.fullCount} 人`, '#8B5CF6'));
-  if (m.exc) cards.push(card('优秀率', fmtPct(a.excRate), '%', `优秀线 ${OP_TEXT[a.lines.excellent.op]} ${a.lines.excellent.value} · ${a.excCount} 人`, '#14B8A6'));
-  if (m.good) cards.push(card('良好率', fmtPct(a.goodRate), '%', `良好线 ${OP_TEXT[a.lines.good.op]} ${a.lines.good.value} · ${a.goodCount} 人`, '#F4A261'));
-  if (m.pass) cards.push(card('及格率', fmtPct(a.passRate), '%', `及格线 ${OP_TEXT[a.lines.pass.op]} ${a.lines.pass.value} · ${a.passCount} 人`, '#2D6A4F'));
-  if (m.low) cards.push(card('低分率', fmtPct(a.lowRate), '%', `低分线 ${OP_TEXT[a.lines.low.op]} ${a.lines.low.value} · ${a.lowCount} 人`, '#E76F51'));
+  if (m.full) cards.push(card('满分率', fmtPct(a.fullRate), '%', `满分线 ${OP_TEXT[a.lines.full.op]} ${a.lines.full.value} · ${a.fullCount} 人`, '#1E3C72'));
+  if (m.exc) cards.push(card('优秀率', fmtPct(a.excRate), '%', `优秀线 ${OP_TEXT[a.lines.excellent.op]} ${a.lines.excellent.value} · ${a.excCount} 人`, '#D96A2E'));
+  if (m.good) cards.push(card('良好率', fmtPct(a.goodRate), '%', `良好线 ${OP_TEXT[a.lines.good.op]} ${a.lines.good.value} · ${a.goodCount} 人`, '#4E7BC4'));
+  if (m.pass) cards.push(card('及格率', fmtPct(a.passRate), '%', `及格线 ${OP_TEXT[a.lines.pass.op]} ${a.lines.pass.value} · ${a.passCount} 人`, '#7BA0D0'));
+  if (m.low) cards.push(card('低分率', fmtPct(a.lowRate), '%', `低分线 ${OP_TEXT[a.lines.low.op]} ${a.lines.low.value} · ${a.lowCount} 人`, '#EA580C', true));
   const rateCount = cards.length - (wide ? 1 : 0); // 比率卡片数量决定列数：5 张及以上用 3 列，其余 2 列
   const cols = rateCount >= 5 ? 3 : 2;
   return `<div class="s-cards" style="grid-template-columns: repeat(${cols}, 1fr); gap: 12px; flex: 1; align-content: start;">${cards.join('') || '<div class="s-card"><div class="lab">提示</div><div class="desc">未勾选总体分析指标</div></div>'}</div>`;
@@ -1941,7 +1959,7 @@ function buildSlideHTML(a, imgs, meta) {
           <h1>${esc(meta.title)}<br><span class="gold">${esc(meta.subTitle)}</span></h1>
       </div>
       <div class="c-info" style="margin-top: 52px;">
-          <label style="color: #9CA3AF;">编制人</label><div>${esc(meta.author)}</div>
+          <label style="color: #6B7280;">编制人</label><div>${esc(meta.author)}</div>
       </div>
       <div class="c-deco"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
   </div>`);
@@ -2051,7 +2069,6 @@ function buildSlideHTML(a, imgs, meta) {
   // 结束页
   current++; slides.push(`
   <div class="slide slide-end" style="${getFont('end')}">
-      <div style="width:60px; height:60px; background:#D4A35A; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; color:#152A28; margin-bottom:30px;">析</div>
       <h1>报告结束</h1>
       <p>感谢您的阅读 · 知析分析引擎</p>
   </div>`);
@@ -2187,7 +2204,7 @@ async function prepareAll(opts = {}){
     const slides = Array.from(stage.querySelectorAll('.slide'));
     const slideImages = [];
     for (const slide of slides) {
-        const canvas = await html2canvas(slide, { scale: 3, backgroundColor: slide.classList.contains('slide-cover') ? '#152A28' : (slide.classList.contains('slide-end') ? '#152A28' : '#F4F1E9'), useCORS: true, logging: false, width: 1280, height: 720 });
+        const canvas = await html2canvas(slide, { scale: 3, backgroundColor: '#FFFFFF', useCORS: true, logging: false, width: 1280, height: 720 });
         slideImages.push(canvas.toDataURL('image/jpeg', 0.98));
         try { canvas.width = 0; canvas.height = 0; } catch(e){}
     }
@@ -2355,7 +2372,8 @@ async function buildEditablePPTX(a, imgs){
   pptx.title = $('#metaTitle').value.trim() || '数学考试分析报告';
   pptx.subject = '数学考试分析报告（可编辑）';
 
-  const BG = 'F4F1E9', DARK = '152A28', CARD = '1B4332', GOLD = 'D4A35A', TXT = '1F2937', MUT = '6B7280', LIGHT = 'EAF2EE', WHITE = 'FFFFFF';
+  /* 与图片版报告共用同一套主题：藏蓝 / 橙 / 浅蓝（参考《初中数学考试成绩分析报告》） */
+  const BG = 'FFFFFF', NAVY = '1E3C72', DARK = '1E3C72', CARD = 'F7FAFD', GOLD = 'EA580C', TXT = '1E3C72', MUT = '6B7280', LIGHT = '2B2F36', WHITE = 'FFFFFF', SOFT = 'DEEAF7', LINE = 'EFF0F1';
   const FONT = 'Microsoft YaHei';
   const U = px => +(px * 10 / 1280).toFixed(4);        // px → 英寸
   const PT = px => +(px * 10 / 1280 * 72).toFixed(2);  // px → 磅
@@ -2365,15 +2383,15 @@ async function buildEditablePPTX(a, imgs){
   const layoutOf = key => ((state.pptLayout && state.pptLayout[key]) === 'v' ? 'v' : 'h');
 
   const addTitle = (slide, en, cn, p) => {
-    slide.addText(en, { x: U(MX), y: U(MT), w: U(900), h: U(18), fontFace: FONT, fontSize: PT(12), color: MUT, charSpacing: 1 });
+    slide.addText(en, { x: U(MX), y: U(MT), w: U(900), h: U(18), fontFace: FONT, fontSize: PT(12), color: GOLD, charSpacing: 1 });
     slide.addText(cn, { x: U(MX), y: U(MT + 20), w: U(1000), h: U(46), fontFace: FONT, fontSize: PT(p.title), bold: true, color: TXT });
   };
-  const addPanel = (slide, x, y, w, h) => slide.addShape(pptx.ShapeType.roundRect, { x, y, w, h, fill: { color: WHITE }, line: { color: 'E5E0D8' }, rectRadius: 0.04 });
-  const addDarkCard = (slide, x, y, w, h) => slide.addShape(pptx.ShapeType.roundRect, { x, y, w, h, fill: { color: CARD }, line: { color: CARD }, rectRadius: 0.05 });
+  const addPanel = (slide, x, y, w, h) => slide.addShape(pptx.ShapeType.roundRect, { x, y, w, h, fill: { color: WHITE }, line: { color: LINE }, rectRadius: 0.04 });
+  const addDarkCard = (slide, x, y, w, h) => slide.addShape(pptx.ShapeType.roundRect, { x, y, w, h, fill: { color: CARD }, line: { color: SOFT }, rectRadius: 0.05 });
   const addCardText = (slide, p, label, bodyHtml, box) => {
     const padX = U(28), padY = U(p.padY ?? 18);
-    const runs = [{ text: label || DEFAULT_CONTENT_LABEL, options: { bold: true, color: GOLD, fontSize: PT(p.ctitle ?? 18), breakLine: true } }];
-    htmlToTextRuns(bodyHtml, LIGHT, GOLD, PT(p.body ?? 16)).forEach(r => runs.push(r));
+    const runs = [{ text: label || DEFAULT_CONTENT_LABEL, options: { bold: true, color: TXT, fontSize: PT(p.ctitle ?? 18), breakLine: true } }];
+    htmlToTextRuns(bodyHtml, LIGHT, TXT, PT(p.body ?? 16)).forEach(r => runs.push(r));
     slide.addText(runs, {
       x: box.x + padX, y: box.y + padY,
       w: Math.max(0.25, box.w - padX * 2), h: Math.max(0.25, box.h - padY * 2),
@@ -2447,17 +2465,19 @@ async function buildEditablePPTX(a, imgs){
     author: $('#metaAuthor').value.trim() || '数学教研组'
   };
   const cover = pptx.addSlide();
-  cover.background = { color: DARK };
-  cover.addText('MATHEMATICS ASSESSMENT REPORT', { x: U(64), y: U(150), w: U(900), h: U(24), fontFace: FONT, fontSize: PT(12), color: GOLD, charSpacing: 2 });
+  cover.background = { color: BG };
+  cover.addShape(pptx.ShapeType.rect, { x: U(80), y: U(160), w: U(6), h: U(210), fill: { color: NAVY }, line: { color: NAVY } });
+  cover.addText('MATHEMATICS ASSESSMENT REPORT', { x: U(110), y: U(160), w: U(900), h: U(24), fontFace: FONT, fontSize: PT(14), color: GOLD, charSpacing: 1.5, bold: true });
   cover.addText([
     { text: meta.title, options: { breakLine: true } },
     { text: meta.subTitle, options: { color: GOLD } }
-  ], { x: U(64), y: U(190), w: U(1000), h: U(150), fontFace: FONT, fontSize: PT(56), bold: true, color: WHITE, lineSpacingMultiple: 1.1 });
-  cover.addText(meta.author, { x: U(64), y: U(480), w: U(600), h: U(30), fontFace: FONT, fontSize: PT(16), color: '9CA3AF' });
-  for (let i = 0; i < 11; i++){
-    const hh = 24 + ((i * 17) % 60);
-    cover.addShape(pptx.ShapeType.rect, { x: U(1010 + i * 14), y: U(560) - U(hh), w: U(8), h: U(hh), fill: { color: GOLD, transparency: 25 }, line: { color: GOLD, transparency: 100 } });
-  }
+  ], { x: U(110), y: U(205), w: U(900), h: U(150), fontFace: FONT, fontSize: PT(56), bold: true, color: TXT, lineSpacingMultiple: 1.1 });
+  cover.addText(meta.author, { x: U(110), y: U(480), w: U(600), h: U(30), fontFace: FONT, fontSize: PT(16), color: MUT });
+  /* 右侧柱形装饰：藏蓝 / 浅蓝 / 橙三色交替 */
+  ['1E3C72','DEEAF7','1E3C72','DEEAF7','1E3C72','DEEAF7','EA580C','1E3C72','EA580C','1E3C72','1E3C72'].forEach((c, i) => {
+    const hh = [70,105,88,158,175,140,210,263,315,280,350][i];
+    cover.addShape(pptx.ShapeType.rect, { x: U(930 + i * 24), y: U(560) - U(hh), w: U(14), h: U(hh), fill: { color: c }, line: { color: c } });
+  });
 
   /* 目录 */
   const toc = pptx.addSlide();
@@ -2465,9 +2485,10 @@ async function buildEditablePPTX(a, imgs){
   addTitle(toc, 'CONTENTS', '目录', pOf('toc'));
   [['01', '学科总体分析', '核心数据与整体评价'], ['02', '成绩分析', '同比、比率、平均分、分数段与临界生'], ['03', '试卷分析', '大题与小题得分率诊断'], ['04', '总结', '整体评价与教学建议']].forEach((it, i) => {
     const y = 175 + i * 100;
-    toc.addText(it[0], { x: U(64), y: U(y), w: U(70), h: U(46), fontFace: FONT, fontSize: PT(26), bold: true, color: GOLD });
-    toc.addText(it[1], { x: U(140), y: U(y), w: U(600), h: U(30), fontFace: FONT, fontSize: PT(22), bold: true, color: TXT });
-    toc.addText(it[2], { x: U(140), y: U(y + 32), w: U(900), h: U(26), fontFace: FONT, fontSize: PT(13), color: MUT });
+    toc.addShape(pptx.ShapeType.rect, { x: U(64), y: U(y), w: U(56), h: U(56), fill: { color: NAVY }, line: { color: NAVY } });
+    toc.addText(it[0], { x: U(64), y: U(y), w: U(56), h: U(56), align: 'center', valign: 'middle', fontFace: FONT, fontSize: PT(20), bold: true, color: WHITE });
+    toc.addText(it[1], { x: U(150), y: U(y), w: U(260), h: U(56), valign: 'middle', fontFace: FONT, fontSize: PT(22), bold: true, color: TXT });
+    toc.addText(it[2], { x: U(430), y: U(y), w: U(700), h: U(56), valign: 'middle', fontFace: FONT, fontSize: PT(15), color: MUT });
   });
 
   /* 内容页图片素材 */
@@ -2503,8 +2524,8 @@ async function buildEditablePPTX(a, imgs){
   addTitle(sum, 'SUMMARY', '总结', pS);
   const sumCard = { x: U(MX), y: U(CONTENT_TOP), w: U(1152), h: U(CONTENT_H) };
   addDarkCard(sum, sumCard.x, sumCard.y, sumCard.w, sumCard.h);
-  const sumRuns = [{ text: pptContentTitle('summary'), options: { bold: true, color: GOLD, fontSize: PT(pS.ctitle ?? 18), breakLine: true } }];
-  htmlToTextRuns(state.texts.summary, LIGHT, GOLD, PT(pS.body ?? 16)).forEach(r => sumRuns.push(r));
+  const sumRuns = [{ text: pptContentTitle('summary'), options: { bold: true, color: TXT, fontSize: PT(pS.ctitle ?? 18), breakLine: true } }];
+  htmlToTextRuns(state.texts.summary, LIGHT, TXT, PT(pS.body ?? 16)).forEach(r => sumRuns.push(r));
   sum.addText(sumRuns, {
     x: sumCard.x + U(28), y: sumCard.y + U(pS.padY ?? 18),
     w: sumCard.w - U(56), h: sumCard.h - U((pS.padY ?? 18) * 2),
@@ -2514,11 +2535,10 @@ async function buildEditablePPTX(a, imgs){
 
   /* 结束页 */
   const end = pptx.addSlide();
-  end.background = { color: DARK };
-  end.addShape(pptx.ShapeType.rect, { x: U(600), y: U(180), w: U(80), h: U(80), fill: { color: GOLD } });
-  end.addText('析', { x: U(600), y: U(180), w: U(80), h: U(80), align: 'center', valign: 'middle', fontFace: FONT, fontSize: PT(34), bold: true, color: DARK });
-  end.addText('报告结束', { x: U(0), y: U(300), w: U(1280), h: U(80), align: 'center', fontFace: FONT, fontSize: PT(48), bold: true, color: WHITE });
-  end.addText('感谢您的阅读 · 知析分析引擎', { x: U(0), y: U(400), w: U(1280), h: U(40), align: 'center', fontFace: FONT, fontSize: PT(18), color: '9CA3AF' });
+  end.background = { color: BG };
+  end.addShape(pptx.ShapeType.rect, { x: U(525), y: U(280), w: U(230), h: U(2), fill: { color: NAVY }, line: { color: NAVY } });
+  end.addText('报告结束', { x: U(0), y: U(310), w: U(1280), h: U(80), align: 'center', fontFace: FONT, fontSize: PT(48), bold: true, color: TXT });
+  end.addText('感谢您的阅读 · 知析分析引擎', { x: U(0), y: U(410), w: U(1280), h: U(40), align: 'center', fontFace: FONT, fontSize: PT(18), color: MUT });
 
   return pptx;
 }
