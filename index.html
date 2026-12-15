@@ -54,6 +54,9 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 .panel{background:#fff;border:1px solid #e3e8f2;border-radius:12px;padding:18px 20px;margin-bottom:16px}
 .panel-title{font-size:15px;font-weight:700;color:#2b3a67;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .panel-title::before{content:"";width:4px;height:15px;background:#4f7cff;border-radius:2px}
+/* 「恢复默认排版」：标题右侧按钮 */
+.panel-title .ppt-reset{margin-left:auto;padding:4px 10px;border:1px solid #dbe2f0;background:#fff;border-radius:6px;color:#54608a;font-size:12px;font-weight:500;cursor:pointer;line-height:1.6}
+.panel-title .ppt-reset:hover{border-color:#f25f7a;color:#f25f7a}
 .line-row,.segment-row,.indicator-row{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
 .line-row label,.segment-row label{font-size:13.5px;color:#38456b;font-weight:500;min-width:60px}
 .line-row input,.segment-row input,.indicator-row input{padding:7px 10px;border:1px solid #dbe2f0;border-radius:7px;font-size:13.5px;outline:none}
@@ -80,7 +83,7 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 .res-table .up{color:#2fa885;font-weight:600}
 .res-table .down{color:#e05555;font-weight:600}
 .chart-box{border:1px solid #eef2fa;border-radius:10px;padding:13px 13px 8px;background:#fcfdff;margin-bottom:14px}
-.chart-title{font-size:13px;font-weight:600;color:#38456b;margin-bottom:6px;padding-left:2px}
+.chart-title{font-size:var(--ana-chart-title-size,13px);font-weight:600;color:#38456b;margin-bottom:6px;padding-left:2px}
 .chart{width:100%;height:280px}
 /* 溢出内容等比缩放容器（PPT 截图防截断） */
 .fit-inner { width: 100%; transform-origin: top left; }
@@ -135,6 +138,16 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 .s-card .val { font-size: calc(var(--ppt-body-size, 15px) + 9px); font-weight: 700; color: #1F2937; margin-bottom: 4px; }
 .s-card .val span { font-size: 13px; font-weight: 400; color: #6B7280; margin-left: 4px; }
 .s-card .desc { font-size: 12px; color: #9CA3AF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 平均分合并卡片：左侧平均分，右侧并排 实考人数 / 缺考人数 / 最高分 / 最低分，通栏占满 */
+.s-card.s-card-avg { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 15px 20px; }
+.s-card-avg .s-avg-main { display: flex; flex-direction: column; justify-content: center; padding-right: 18px; border-right: 1px solid #E5E0D8; min-width: 112px; flex-shrink: 0; }
+.s-card-avg .s-avg-main .lab { margin-bottom: 4px; }
+.s-card-avg .s-avg-main .val { font-size: calc(var(--ppt-body-size, 15px) + 14px); margin-bottom: 0; }
+.s-card-avg .s-avg-subs { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.s-card-avg .s-sub { flex: 1; min-width: 0; }
+.s-card-avg .s-sub .lab { font-size: 12.5px; margin-bottom: 3px; white-space: nowrap; }
+.s-card-avg .s-sub .val { font-size: calc(var(--ppt-body-size, 15px) + 2px); margin-bottom: 0; white-space: nowrap; }
+.s-card-avg .s-sub .val span { font-size: 12px; }
 .s-dark-card { background: #1B4332; border-radius: 6px; padding: 24px 28px; color: #fff; display: flex; flex-direction: column; min-height: 0; }
 .s-dark-card .lab { color: #D4A35A; font-size: calc(var(--ppt-body-size, 15px) + 2px); font-weight: 700; margin-bottom: 16px; letter-spacing: 1px; flex-shrink: 0; }
 .s-dark-card .content { flex: 1; font-size: var(--ppt-body-size, 15px); line-height: 1.8; overflow-y: auto; }
@@ -152,7 +165,7 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 .s-left { flex: 1.2; background: #fff; border-radius: 6px; border: 1px solid #E5E0D8; padding: 16px; display: flex; flex-direction: column; min-height: 0; }
 .s-right { flex: 0.8; display: flex; flex-direction: column; min-height: 0; }
 .chart-img { width: 100%; height: 310px; object-fit: contain; }
-.chart-cap { text-align: center; font-size: 14px; color: #6B7280; margin-top: 8px; }
+.chart-cap { text-align: center; font-size: var(--chart-cap-size, 17px); color: #6B7280; margin-top: 8px; }
 .s-footer { display: flex; justify-content: space-between; border-top: 1px solid #D1D5DB; padding-top: 10px; margin-top: 16px; font-size: 13px; color: #9CA3AF; flex-shrink: 0; }
 .c-header { display: flex; justify-content: space-between; align-items: center; }
 .c-logo { display: flex; align-items: center; gap: 12px; }
@@ -193,8 +206,18 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 .ppt-font-table td { padding: 8px 8px; border-bottom: 1px solid #f0f3fa; white-space: nowrap; }
 .ppt-font-table input { width: 62px; padding: 5px 6px; border: 1px solid #dbe2f0; border-radius: 6px; outline: none; text-align: center; }
 .ppt-font-table input:focus { border-color: #4f7cff; }
+.ppt-font-table input.ppt-ctitle-text { width: 150px; text-align: left; }
 .ppt-font-table select { padding: 5px 6px; border: 1px solid #dbe2f0; border-radius: 6px; outline: none; background: #fff; font-size: 12px; }
 .ppt-font-table select:focus { border-color: #4f7cff; }
+/* 图表字号比例设置条 */
+.chart-ratio-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 4px 0 4px; padding: 10px 12px; background: #f7f9ff; border: 1px solid #e6ecfa; border-radius: 8px; font-size: 12.5px; color: #54608a; }
+.chart-ratio-bar .crb-title { font-weight: 600; color: #38456b; }
+.chart-ratio-bar label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.chart-ratio-bar input { width: 62px; padding: 5px 6px; border: 1px solid #dbe2f0; border-radius: 6px; outline: none; text-align: center; font-size: 12.5px; }
+.chart-ratio-bar input:focus { border-color: #4f7cff; }
+.chart-ratio-bar .crb-reset { padding: 5px 10px; border: 1px solid #dbe2f0; background: #fff; border-radius: 6px; color: #54608a; font-size: 12.5px; cursor: pointer; }
+.chart-ratio-bar .crb-reset:hover { border-color: #4f7cff; color: #4f7cff; }
+.chart-ratio-bar .crb-hint { flex-basis: 100%; color: #7b86a3; line-height: 1.7; }
 /* 临界生分析：一个分数段一张表格，同班学生「班级」单元格纵向合并 */
 .crit-seg { margin-bottom: 22px; }
 .crit-seg:last-child { margin-bottom: 0; }
@@ -222,6 +245,17 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 .crit-cards.compact .crit-card-num { font-size: 9.5px; padding: 0 6px; }
 .crit-cards.compact .crit-card-names { font-size: 10px; line-height: 1.65; }
 .stat-card .val small.note { margin-left: 2px; font-size: 11px; }
+/* 数据分析页：平均分合并卡片（实考/缺考/最高/最低并入同一张卡，通栏显示） */
+.stat-card.stat-avg { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; }
+.stat-avg .sta-avg-main { padding-right: 18px; border-right: 1px solid #dfe7fb; flex-shrink: 0; min-width: 100px; }
+.stat-avg .sta-avg-main .lab { font-size: 12.5px; color: #7b86a3; margin-bottom: 5px; }
+.stat-avg .sta-avg-main .val { font-size: 26px; font-weight: 700; color: #2b3a67; line-height: 1.2; }
+.stat-avg .sta-avg-main .val small { font-size: 12px; font-weight: 500; color: #8b95b3; margin-left: 3px; }
+.stat-avg .sta-avg-subs { flex: 1; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.stat-avg .sta-sub { flex: 1; min-width: 78px; }
+.stat-avg .sta-sub .lab { font-size: 12px; color: #7b86a3; margin-bottom: 3px; }
+.stat-avg .sta-sub .val { font-size: 17px; font-weight: 700; color: #2b3a67; white-space: nowrap; }
+.stat-avg .sta-sub .val small { font-size: 11px; font-weight: 500; color: #8b95b3; margin-left: 2px; }
 /* 临界生显示设置（按分数段单独配置） */
 .cd-row { border: 1px solid #e9eef9; border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; background: #fcfdff; }
 .cd-row:last-child { margin-bottom: 0; }
@@ -256,7 +290,7 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 .cap-scale .crit-cards.compact .crit-card-title { font-size: 16px; margin-bottom: 6px; }
 .cap-scale .crit-cards.compact .crit-card-num { font-size: 13px; padding: 1px 8px; }
 .cap-scale .crit-cards.compact .crit-card-names { font-size: 15px; line-height: 1.9; }
-.cap-scale .chart-cap { font-size: 12px; }
+.cap-scale .chart-cap { font-size: var(--chart-cap-size-sm, 14px); }
 </style>
 </head>
 <body>
@@ -381,7 +415,7 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 
     <div class="panel">
       <div class="panel-title">学科总体分析指标</div>
-      <div class="hint" style="margin-top:-6px">勾选需要在「学科总体分析」中显示的指标；比率类指标会同时显示对应人数。</div>
+      <div class="hint" style="margin-top:-6px">勾选需要在「学科总体分析」中显示的指标；实考人数、缺考人数、最高分、最低分并入「平均分」卡片内显示（不再单独占卡片），比率类指标会同时显示对应人数。</div>
       <div id="overallMetricsConfig" class="indicator-row"></div>
     </div>
 
@@ -419,22 +453,29 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
     </div>
 
     <div class="panel">
-      <div class="panel-title">PPT 内容页设置（字号 / 行距 / 边距 / 布局）</div>
-      <div class="hint" style="margin-top:-6px">逐页设置：页面大标题字号、分析正文字号、内容标题（如「数据分析」）字号、标题与正文间距(px)、正文行距(px)、文字与上下边的边距(px)、页面布局；上图下文页还可设「上图 : 下文」比例（默认 6 : 4）。封面、目录、结束页无分析内容，相关项显示「—」。</div>
+      <div class="panel-title">PPT 内容页设置（字号 / 行距 / 边距 / 布局 / 图表字号）<button type="button" class="ppt-reset" id="btnPptLayoutReset" title="把逐页内容标题文字、字号、行距、边距、页面布局、上图文比例和图表字号比例全部恢复为默认值">恢复默认排版</button></div>
+      <div class="hint" style="margin-top:-6px">逐页设置：页面大标题字号、分析正文字号、内容标题文字（分析内容卡片顶部的金色小标题，默认「数据分析」，总结页默认「整体评价与教学建议」，留空则回落到默认值）、内容标题字号、标题与正文间距(px)、正文行距(px)、文字与上下边的边距(px)、页面布局；上图下文页还可设「上图 : 下文」比例（默认 6 : 4）。封面、目录、结束页无分析内容，相关项显示「—」。<b>正文行距不会低于字号的 1.2 倍</b>：调大字号时会自动上调行距，避免文字上下交叠。点「恢复默认排版」可一键回到出厂设置（含图表字号比例 100% 与各页内容标题默认文字）。</div>
+      <div class="chart-ratio-bar">
+        <span class="crb-title">图表字号比例</span>
+        <label>PPT 图表（含图注）<input type="number" id="chartFontRatio" min="60" max="220" step="5" value="100">%</label>
+        <label>数据分析图表<input type="number" id="analysisChartFontRatio" min="60" max="220" step="5" value="100">%</label>
+        <button type="button" class="crb-reset" id="btnChartRatioReset">恢复 100%</button>
+        <span class="crb-hint">比例相对「图表文字 ≈ 所在页正文字号」的默认基准：调大后坐标轴、图例、数值标签、总体水平线标注与图注（图表标题）同步放大，PPT 与数据分析页分别生效；范围 60%–220%，默认 100%。图表内文字在幻灯片上的显示尺寸不超过 20px（正文 16px 时按 16px 计），避免正文字号很大时图表文字过分膨胀。</span>
+      </div>
       <div style="overflow-x:auto;">
         <table class="ppt-font-table" id="pptFontTable">
-          <thead><tr><th>页面</th><th>页面大标题字号</th><th>分析正文字号</th><th>内容标题字号</th><th>标题与正文间距(px)</th><th>正文行距(px)</th><th>上下边距(px)</th><th>页面布局</th><th>上图 : 下文</th></tr></thead>
+          <thead><tr><th>页面</th><th>页面大标题字号</th><th>分析正文字号</th><th>内容标题文字</th><th>内容标题字号</th><th>标题与正文间距(px)</th><th>正文行距(px)</th><th>上下边距(px)</th><th>页面布局</th><th>上图 : 下文</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
     </div>
 
     <div class="toolbar">
-      <button class="btn primary" id="btnGenerate">📥 生成报告并下载（PDF + PPT）</button>
-      <button class="btn" id="btnPPTOnly">📊 仅下载 PPT</button>
-      <button class="btn" id="btnEditablePPT">🎨 生成可编辑 PPT（PPTX）</button>
+      <button class="btn primary" id="btnGenerate">生成（更新）报告并预览</button>
+      <button class="btn" id="btnPPTOnly">生成PPT并下载</button>
+      <button class="btn" id="btnEditablePPT">生成PPT（可编辑内容）并下载</button>
     </div>
-    <div class="hint">💡 生成完成后会尝试自动下载；若浏览器拦截了自动下载，请在预览上方点击「保存 PDF / 保存 PPT」（可重复保存）。修改「报告信息」或「PPT 内容页设置」后，系统会检测到并自动重新生成报告。「生成可编辑 PPT」导出原生文字版：页面标题、内容标题与分析正文均可在 PowerPoint 中直接编辑。</div>
+    <div class="hint">💡 第一个按钮只生成 / 更新报告并预览，不自动下载；预览上方的「保存 PDF / 保存 PPT」链接可重复保存。第二、三个按钮分别直接下载图片版 PPT 与可编辑 PPT（标题、内容标题、正文可在 PowerPoint 中编辑）。修改「报告信息」或「PPT 内容页设置」后，点击第一个按钮会重新生成报告。</div>
     <div id="reportWrap">
       <div class="report-empty">请先完成「数据分析」，再填写上方信息并点击生成报告</div>
     </div>
@@ -448,6 +489,28 @@ main{padding:20px 24px 60px;max-width:1440px;margin:0 auto}
 /* ============================================================
  *  全局状态
  * ============================================================ */
+/* PPT 内容页默认排版：「恢复默认排版」按钮的基准，state 初始化也以这里为唯一来源 */
+/* 内容页文本卡「内容标题」默认文字（多数页为「数据分析」，总结页为「整体评价与教学建议」） */
+const DEFAULT_CONTENT_LABEL = '数据分析';
+const DEFAULT_PPT_PAGES = [
+  { key: 'cover',  name: '封面', title: 56, body: 18, ctitle: 18, lh: 31, padY: 18, labGap: 16, label: '' },
+  { key: 'toc',    name: '目录', title: 40, body: 22, ctitle: 18, lh: 37, padY: 18, labGap: 16, label: '' },
+  { key: 'overview', name: '学科总体分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16, label: DEFAULT_CONTENT_LABEL },
+  { key: 'yoy',    name: '同比分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16, label: DEFAULT_CONTENT_LABEL },
+  { key: 'rate',   name: '比率分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16, label: DEFAULT_CONTENT_LABEL },
+  { key: 'avg',    name: '平均分分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16, label: DEFAULT_CONTENT_LABEL },
+  { key: 'dist',   name: '成绩分布', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16, label: DEFAULT_CONTENT_LABEL },
+  { key: 'seg_class', name: '各班分布', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16, label: DEFAULT_CONTENT_LABEL },
+  { key: 'critical', name: '临界生分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16, label: DEFAULT_CONTENT_LABEL },
+  { key: 'type',   name: '大题分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16, label: DEFAULT_CONTENT_LABEL },
+  { key: 'question', name: '小题分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16, label: DEFAULT_CONTENT_LABEL },
+  { key: 'summary', name: '总结', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16, label: '整体评价与教学建议' },
+  { key: 'end',    name: '结束页', title: 48, body: 18, ctitle: 18, lh: 31, padY: 18, labGap: 16, label: '' }
+];
+/* 默认页面布局（h = 左图右文，v = 上图下文）与上图占比（百分比） */
+const DEFAULT_PPT_LAYOUT = { overview: 'h', yoy: 'v', rate: 'h', avg: 'h', dist: 'h', seg_class: 'h', critical: 'h', type: 'h', question: 'v' };
+const DEFAULT_PPT_VSPLIT = { overview: 60, yoy: 60, rate: 60, avg: 60, dist: 60, seg_class: 60, critical: 60, type: 60, question: 60 };
+
 const state = {
   scores: [],
   scoresLastYear: [],
@@ -485,25 +548,14 @@ const state = {
   charts: {},
   analysis: null,
   texts: {},
-  pptPages: [
-    { key: 'cover',  name: '封面', title: 56, body: 18, ctitle: 18, lh: 31, padY: 18, labGap: 16 },
-    { key: 'toc',    name: '目录', title: 40, body: 22, ctitle: 18, lh: 37, padY: 18, labGap: 16 },
-    { key: 'overview', name: '学科总体分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16 },
-    { key: 'yoy',    name: '同比分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16 },
-    { key: 'rate',   name: '比率分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16 },
-    { key: 'avg',    name: '平均分分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16 },
-    { key: 'dist',   name: '成绩分布', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16 },
-    { key: 'seg_class', name: '各班分布', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16 },
-    { key: 'critical', name: '临界生分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16 },
-    { key: 'type',   name: '大题分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16 },
-    { key: 'question', name: '小题分析', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16 },
-    { key: 'summary', name: '总结', title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16 },
-    { key: 'end',    name: '结束页', title: 48, body: 18, ctitle: 18, lh: 31, padY: 18, labGap: 16 }
-  ],
+  pptPages: JSON.parse(JSON.stringify(DEFAULT_PPT_PAGES)),
   /* PPT 内容页布局：h = 左图右文，v = 上图下文（每页可单独设置） */
-  pptLayout: { overview: 'h', yoy: 'v', rate: 'h', avg: 'h', dist: 'h', seg_class: 'h', critical: 'h', type: 'h', question: 'v' },
+  pptLayout: Object.assign({}, DEFAULT_PPT_LAYOUT),
   /* 上图下文页：上图占比（百分比，20–80），其余为下文；每页可单独设置 */
-  pptVSplit: { overview: 60, yoy: 60, rate: 60, avg: 60, dist: 60, seg_class: 60, critical: 60, type: 60, question: 60 }
+  pptVSplit: Object.assign({}, DEFAULT_PPT_VSPLIT),
+  /* 图表字号比例：1 = 100%（图表文字与所在页正文字号相当）；PPT 图表（含图注）与数据分析页图表分别可调 */
+  chartFontRatio: 1,
+  analysisChartFontRatio: 1
 };
 
 const LINE_KEYS = ['full', 'excellent', 'good', 'pass', 'low'];
@@ -601,6 +653,14 @@ function downloadBlob(blob, filename){
 let reportFileURLs = [];
 let lastReport = null;
 let reportStale = false;
+const REPORT_BTN_LABELS = {
+  generate: '生成（更新）报告并预览',
+  ppt: '生成PPT并下载',
+  editable: '生成PPT（可编辑内容）并下载'
+};
+function setReportButtonsDisabled(disabled){
+  ['#btnGenerate', '#btnPPTOnly', '#btnEditablePPT'].forEach(sel => { const el = $(sel); if (el) el.disabled = disabled; });
+}
 
 function releaseReportFileURLs(){
   reportFileURLs.forEach(url => { try { URL.revokeObjectURL(url); } catch(e){} });
@@ -616,13 +676,13 @@ function buildDownloadBar(fileName, opts){
   if (opts.pdfBlob) links.push(`<a class="dl-btn primary" href="${reportFileURL(opts.pdfBlob)}" download="${esc(fileName)}_分析报告.pdf">⬇ 保存 PDF</a>`);
   if (opts.pptxBlob) links.push(`<a class="dl-btn${opts.pdfBlob ? '' : ' primary'}" href="${reportFileURL(opts.pptxBlob)}" download="${esc(fileName)}_分析报告.pptx">⬇ 保存 PPT</a>`);
   return `<div class="dl-bar">
-    <div class="dl-ok">✅ 报告已生成（共 ${opts.pageCount} 页）<small>浏览器可能会拦截“自动下载”，点击右侧按钮即可保存 / 重复保存</small></div>
+    <div class="dl-ok">✅ 报告已生成（共 ${opts.pageCount} 页）<small>点击右侧按钮保存文件，可重复保存</small></div>
     <div class="dl-links">${links.join('')}</div>
   </div>`;
 }
 function reportMetaSignature(){
   const v = id => { const el = $(id); return el ? el.value.trim() : ''; };
-  return [v('#metaTitle'), v('#metaSubTitle'), v('#metaAuthor'), JSON.stringify(state.pptPages), JSON.stringify(state.pptLayout || {}), JSON.stringify(state.pptVSplit || {}), JSON.stringify(state.texts)].join('|');
+  return [v('#metaTitle'), v('#metaSubTitle'), v('#metaAuthor'), JSON.stringify(state.pptPages), JSON.stringify(state.pptLayout || {}), JSON.stringify(state.pptVSplit || {}), String(clampChartRatio(state.chartFontRatio)), JSON.stringify(state.texts)].join('|');
 }
 /* 报告信息 / PPT 内容页设置变更后标记报告为过期，下次生成必须重新渲染 */
 function invalidateReportCache(msg){
@@ -916,6 +976,36 @@ const PPT_TEXT_PAGES = ['overview', 'yoy', 'rate', 'avg', 'dist', 'seg_class', '
 /* 上图下文页可选的「上图 : 下文」高度比例 */
 const PPT_VSPLIT_OPTIONS = [[30, '3 : 7'], [40, '4 : 6'], [50, '5 : 5'], [60, '6 : 4'], [70, '7 : 3'], [80, '8 : 2'], [90, '9 : 1']];
 
+/* 图表字号比例输入框与 state 同步（界面按百分比显示，state 存倍数） */
+function syncChartRatioInputs(){
+  const p = $('#chartFontRatio'), a = $('#analysisChartFontRatio');
+  if (p) p.value = Math.round(clampChartRatio(state.chartFontRatio) * 100);
+  if (a) a.value = Math.round(clampChartRatio(state.analysisChartFontRatio) * 100);
+}
+
+/* 行距兜底：行距小于字号 1.2 倍时文字会上下重叠，低于下限则按 1.35 倍字号回填 */
+const MIN_LINE_RATIO = 1.2;
+function normalizePageMetrics(page){
+  if (!page) return page;
+  const body = Number(page.body) || 16;
+  const minLh = Math.round(body * MIN_LINE_RATIO);
+  if (!page.lh || page.lh < minLh) page.lh = Math.round(body * 1.35);
+  return page;
+}
+/* 渲染时再兜底一次：即使历史快照里行距偏小，也不会出现文字交叠 */
+function effectiveLineHeight(p){
+  const body = Number(p && p.body) || 16;
+  return Math.max(Number(p && p.lh) || 27, Math.round(body * MIN_LINE_RATIO));
+}
+/* 内容页「内容标题」文字：取该页设置，留空则回落到默认值（多数页「数据分析」，总结页「整体评价与教学建议」） */
+function pptContentTitle(key){
+  const defPage = DEFAULT_PPT_PAGES.find(x => x.key === key);
+  const def = (defPage && defPage.label) || DEFAULT_CONTENT_LABEL;
+  const page = (state.pptPages || []).find(x => x.key === key);
+  const text = page && typeof page.label === 'string' ? page.label.trim() : '';
+  return text || def;
+}
+
 function renderPptFontConfig() {
   const tbody = $('#pptFontTable tbody');
   tbody.innerHTML = state.pptPages.map(p => {
@@ -930,19 +1020,49 @@ function renderPptFontConfig() {
       ? `<select class="ppt-vsplit" data-key="${p.key}" title="仅「上图下文」布局生效">${PPT_VSPLIT_OPTIONS.map(([v, label]) => `<option value="${v}" ${vsplit === v ? 'selected' : ''}>${label}</option>`).join('')}</select>`
       : '<span class="muted">—</span>';
     const ctitleCell = isText ? `<input type="number" class="ppt-ctitle-size" data-key="${p.key}" value="${p.ctitle ?? 18}" min="8" max="60">` : '<span class="muted">—</span>';
+    const defLabel = (DEFAULT_PPT_PAGES.find(x => x.key === p.key) || {}).label || DEFAULT_CONTENT_LABEL;
+    const ctitleTextCell = isText ? `<input type="text" class="ppt-ctitle-text" data-key="${p.key}" value="${esc(p.label ?? defLabel)}" placeholder="${esc(defLabel)}" maxlength="40" title="分析内容卡片顶部的内容标题文字，留空则使用默认文字">` : '<span class="muted">—</span>';
     const labGapCell = isText ? `<input type="number" class="ppt-lab-gap" data-key="${p.key}" value="${p.labGap ?? 16}" min="0" max="60">` : '<span class="muted">—</span>';
     const lhCell = isText ? `<input type="number" step="1" class="ppt-lh" data-key="${p.key}" value="${p.lh ?? 27}" min="12" max="80">` : '<span class="muted">—</span>';
     const padCell = isText ? `<input type="number" class="ppt-pad-y" data-key="${p.key}" value="${p.padY ?? 18}" min="0" max="60">` : '<span class="muted">—</span>';
-    return `<tr><td>${p.name}</td><td><input type="number" class="ppt-title-size" data-key="${p.key}" value="${p.title}" min="10" max="80"></td><td><input type="number" class="ppt-body-size" data-key="${p.key}" value="${p.body}" min="10" max="40"></td><td>${ctitleCell}</td><td>${labGapCell}</td><td>${lhCell}</td><td>${padCell}</td><td>${layoutCell}</td><td>${vCell}</td></tr>`;
+    return `<tr><td>${p.name}</td><td><input type="number" class="ppt-title-size" data-key="${p.key}" value="${p.title}" min="10" max="80"></td><td><input type="number" class="ppt-body-size" data-key="${p.key}" value="${p.body}" min="10" max="40"></td><td>${ctitleTextCell}</td><td>${ctitleCell}</td><td>${labGapCell}</td><td>${lhCell}</td><td>${padCell}</td><td>${layoutCell}</td><td>${vCell}</td></tr>`;
   }).join('');
   tbody.querySelectorAll('.ppt-title-size').forEach(inp => inp.addEventListener('change', () => { const page = state.pptPages.find(x => x.key === inp.dataset.key); if (page) page.title = parseInt(inp.value) || page.title; markDirty(); }));
-  tbody.querySelectorAll('.ppt-body-size').forEach(inp => inp.addEventListener('change', () => { const page = state.pptPages.find(x => x.key === inp.dataset.key); if (page) page.body = parseInt(inp.value) || page.body; markDirty(); }));
+  tbody.querySelectorAll('.ppt-body-size').forEach(inp => inp.addEventListener('change', () => {
+    const page = state.pptPages.find(x => x.key === inp.dataset.key);
+    if (page){
+      page.body = parseInt(inp.value) || page.body;
+      const before = page.lh;
+      normalizePageMetrics(page); // 正文字号调大后，行距同步上调，避免文字上下重叠
+      const lhInp = tbody.querySelector(`.ppt-lh[data-key="${page.key}"]`);
+      if (lhInp) lhInp.value = page.lh;
+      if (page.lh !== before) toast(`已按字号自动调整行距为 ${page.lh}px`);
+    }
+    markDirty();
+  }));
   tbody.querySelectorAll('.ppt-ctitle-size').forEach(inp => inp.addEventListener('change', () => { const page = state.pptPages.find(x => x.key === inp.dataset.key); if (page) page.ctitle = parseInt(inp.value) || page.ctitle; markDirty(); }));
+  tbody.querySelectorAll('.ppt-ctitle-text').forEach(inp => inp.addEventListener('input', () => {
+    const page = state.pptPages.find(x => x.key === inp.dataset.key);
+    if (page){ page.label = inp.value; markDirty(); }
+  }));
   tbody.querySelectorAll('.ppt-lab-gap').forEach(inp => inp.addEventListener('change', () => { const page = state.pptPages.find(x => x.key === inp.dataset.key); if (page) page.labGap = parseInt(inp.value) || 0; markDirty(); }));
   tbody.querySelectorAll('.ppt-lh').forEach(inp => inp.addEventListener('change', () => { const page = state.pptPages.find(x => x.key === inp.dataset.key); if (page) page.lh = parseInt(inp.value) || page.lh; markDirty(); }));
   tbody.querySelectorAll('.ppt-pad-y').forEach(inp => inp.addEventListener('change', () => { const page = state.pptPages.find(x => x.key === inp.dataset.key); if (page) page.padY = parseInt(inp.value) || 0; markDirty(); }));
   tbody.querySelectorAll('.ppt-layout').forEach(sel => sel.addEventListener('change', () => { state.pptLayout[sel.dataset.key] = sel.value; markDirty(); }));
   tbody.querySelectorAll('.ppt-vsplit').forEach(sel => sel.addEventListener('change', () => { state.pptVSplit[sel.dataset.key] = Number(sel.value); markDirty(); }));
+  syncChartRatioInputs();
+}
+
+/* 恢复默认排版：逐页内容标题文字 / 字号 / 间距 / 行距 / 边距、页面布局、上图占比、图表字号比例全部回到默认 */
+function resetPptLayout(){
+  state.pptPages = JSON.parse(JSON.stringify(DEFAULT_PPT_PAGES));
+  state.pptLayout = Object.assign({}, DEFAULT_PPT_LAYOUT);
+  state.pptVSplit = Object.assign({}, DEFAULT_PPT_VSPLIT);
+  state.chartFontRatio = 1;
+  state.analysisChartFontRatio = 1;
+  renderPptFontConfig();          // 重绘设置表并同步两个比例输入框
+  refreshAnalysisChartFonts();    // 数据分析页图表按默认比例重绘
+  markDirty();
 }
 
 /* ============================================================
@@ -1065,14 +1185,28 @@ function runAnalysis(){
 
 function statCard(label, val, unit, note){ return `<div class="stat-card"><div class="lab">${label}</div><div class="val">${val}${unit?`<small>${unit}</small>`:''}${note?`<small class="note">${note}</small>`:''}</div></div>`; }
 
+/* 实考人数 / 缺考人数 / 最高分 / 最低分：合并进「平均分」卡片，不再单独占卡片（仍受总体指标勾选控制） */
+function overallSubStats(a){
+  const m = a.overallMetrics || {};
+  const subs = [];
+  if (m.n) subs.push({ label:'实考人数', val:a.n, unit:'人' });
+  if (m.absent) subs.push({ label:'缺考人数', val:a.absent, unit:'人' });
+  if (m.max) subs.push({ label:'最高分', val:fmtNum(a.max), unit:'分' });
+  if (m.min) subs.push({ label:'最低分', val:fmtNum(a.min), unit:'分' });
+  return subs;
+}
+
 function overallCardsHtml(a){
   const m = a.overallMetrics || {};
   const c = [];
-  if (m.n) c.push(statCard('实考人数', a.n, '人'));
-  if (m.absent) c.push(statCard('缺考人数', a.absent, '人'));
-  if (m.max) c.push(statCard('最高分', fmtNum(a.max), '分'));
-  if (m.min) c.push(statCard('最低分', fmtNum(a.min), '分'));
-  if (m.mean) c.push(statCard('平均分', fmtNum(a.mean), '分'));
+  const subs = overallSubStats(a);
+  if (m.mean || subs.length){
+    const main = m.mean
+      ? `<div class="sta-avg-main"><div class="lab">平均分</div><div class="val">${fmtNum(a.mean)}<small>分</small></div></div>`
+      : '';
+    const subHtml = subs.map(s => `<div class="sta-sub"><div class="lab">${s.label}</div><div class="val">${s.val}<small>${s.unit}</small></div></div>`).join('');
+    c.push(`<div class="stat-card stat-avg">${main}<div class="sta-avg-subs">${subHtml}</div></div>`);
+  }
   if (m.full) c.push(statCard('满分率', fmtPct(a.fullRate), '%', `（${a.fullCount} 人）`));
   if (m.exc) c.push(statCard('优秀率', fmtPct(a.excRate), '%', `（${a.excCount} 人）`));
   if (m.good) c.push(statCard('良好率', fmtPct(a.goodRate), '%', `（${a.goodCount} 人）`));
@@ -1167,12 +1301,33 @@ function renderAnalysisView(a){
 
   setTimeout(() => {
     const opts = chartOptions(a);
+    const f = clampChartRatio(state.analysisChartFontRatio); // 数据分析页图表字号比例
+    out.style.setProperty('--ana-chart-title-size', Math.round(13 * f * 10) / 10 + 'px');
     Object.entries(opts).forEach(([id, opt]) => {
       const el = document.getElementById(id); if (!el) return;
       if (state.charts[id]) state.charts[id].dispose();
-      const c = echarts.init(el); c.setOption({...opt, animation:true, animationDuration:350}); state.charts[id] = c;
+      const c = echarts.init(el); c.setOption({...scaleChartFontsForPPT(opt, f), animation:true, animationDuration:350}); state.charts[id] = c;
     });
   }, 50);
+}
+
+/* 「数据分析图表」字号比例变更后：按新比例重绘图表与图表标题；设置项在报告页，分析页通常不可见（容器尺寸为 0），此时标记待重绘，切回「数据分析」时统一重建 */
+function refreshAnalysisChartFonts(){
+  if (!state.analysis) return;
+  const out = $('#analysisOutput');
+  const f = clampChartRatio(state.analysisChartFontRatio);
+  if (out) out.style.setProperty('--ana-chart-title-size', Math.round(13 * f * 10) / 10 + 'px');
+  const view = $('#view-analysis');
+  if (!view || !view.classList.contains('active') || !out || !out.clientWidth){
+    pendingAnalysisRender = true;
+    return;
+  }
+  const opts = chartOptions(state.analysis);
+  Object.entries(opts).forEach(([id, opt]) => {
+    const el = document.getElementById(id); if (!el) return;
+    if (state.charts[id]) state.charts[id].dispose();
+    const c = echarts.init(el); c.setOption({...scaleChartFontsForPPT(opt, f), animation:false}); state.charts[id] = c;
+  });
 }
 
 window.formatText = function(command, value = null) {
@@ -1326,14 +1481,63 @@ function buildCriticalHtml(a){ return buildCriticalTables(a, {}); }
 /* ============================================================
  *  图表
  * ============================================================ */
+/* 图表以图片嵌入报告后会被等比缩小：按「图内文字在幻灯片上的显示尺寸 ≈ 该页正文字号」反推渲染放大倍数 */
+const CHART_RENDER_W = 1200;    // 图表渲染基准宽（chartRenderSize 使用）
+const CHART_BASE_FONT = 11;     // 图表内基准字号（轴标签/数值标签/图例/标注统一，缩放后与正文字号相当）
+const CHART_CAP_BASE = 17;      // PPT 图注（图表标题）基准字号（1280 宽幻灯片画布）
+const CHART_CAP_BASE_SM = 14;   // 紧凑场景（cap-scale）图注基准字号
+const CHART_FONT_MAX = 20;      // 图表内文字在幻灯片上的显示上限（px），避免正文字号很大时图表文字过分膨胀
+const CHART_RATIO_MIN = 0.6, CHART_RATIO_MAX = 2.2;
+/* 图表字号比例收敛到 60%–220%，非法值回落 100% */
+function clampChartRatio(v){
+  const n = Number(v);
+  if (!isFinite(n) || n <= 0) return 1;
+  return Math.min(CHART_RATIO_MAX, Math.max(CHART_RATIO_MIN, n));
+}
+function chartFontScaleFor(pageKey){
+  const slideContentW = 1152; // 幻灯片内容区宽（与 chartPageAspect 的估算口径一致）
+  const isV = (state.pptLayout && state.pptLayout[pageKey]) === 'v';
+  const slotW = isV ? (slideContentW - 34) : (Math.round((slideContentW - 24) * 0.6) - 34);
+  const displayRatio = slotW / CHART_RENDER_W; // 图片嵌入槽位后的缩小比例
+  const body = (state.pptPages.find(p => p.key === pageKey) || {}).body || 16;
+  const ratio = clampChartRatio(state.chartFontRatio); // 用户设置的「PPT 图表字号比例」
+  /* 目标显示尺寸 = min(该页正文字号, 20px) × 比例：正文 16px 时为 16px（与原行为一致），正文调大时不再无限放大 */
+  const targetPx = Math.min(CHART_FONT_MAX, body) * ratio;
+  return Math.max(0.3, Math.round(targetPx / (CHART_BASE_FONT * displayRatio) * 100) / 100);
+}
+/* 多张图表共享同一份坐标轴样式对象，必须在克隆上缩放，否则字号会被逐次放大而变得巨大 */
+function cloneChartOption(value){
+  if (Array.isArray(value)) return value.map(cloneChartOption);
+  if (value && typeof value === 'object'){
+    const out = {};
+    Object.keys(value).forEach(k => { out[k] = cloneChartOption(value[k]); });
+    return out;
+  }
+  return value;
+}
+function scaleChartFontsForPPT(option, scale){
+  const scaled = cloneChartOption(option);
+  const factor = scale || 1;
+  const walk = node => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)){ node.forEach(walk); return; }
+    Object.keys(node).forEach(k => {
+      const v = node[k];
+      if (k === 'fontSize' && typeof v === 'number') node[k] = Math.round(v * factor * 10) / 10;
+      else if (v && typeof v === 'object') walk(v);
+    });
+  };
+  walk(scaled);
+  return scaled;
+}
 function chartOptions(a){
   const opts = {}; const classNames = a.classes.map(c => c.name);
   const axisStyle = { axisLabel: { color: '#6B7280', fontSize: 11 }, axisLine: { lineStyle: { color: '#E5E7EB' } }, axisTick: { show: false } };
   const splitLineStyle = { lineStyle: { color: '#F3F4F6', type: 'dashed' } };
 
   if (a.indicators.segment) {
-    opts.chart_dist = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, grid: { left: 40, right: 20, top: 40, bottom: 30, containLabel: true }, xAxis: { type: 'category', data: a.segs.map(s => s.name), ...axisStyle }, yAxis: { type: 'value', name: '人数', nameTextStyle: { color: '#9CA3AF', fontSize: 11 }, ...axisStyle, splitLine: splitLineStyle }, series: [{ name: '人数', type: 'bar', barWidth: '40%', itemStyle: { color: '#2D6A4F', borderRadius: [4, 4, 0, 0] }, data: a.segTotal, label: { show: true, position: 'top', color: '#4B5563', fontSize: 11 } }] };
-    opts.chart_seg_class = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, legend: { bottom: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 10, color: '#4B5563' }, type: 'scroll' }, grid: { left: 40, right: 20, top: 30, bottom: 60, containLabel: true }, xAxis: { type: 'category', data: classNames, ...axisStyle }, yAxis: { type: 'value', name: '人数', ...axisStyle, splitLine: splitLineStyle }, series: a.segs.map((seg, i) => ({ name: seg.name, type: 'bar', stack: 'total', barWidth: '46%', itemStyle: { color: COLORS[i % COLORS.length] }, data: a.segByClass.map(c => c.counts[i]) })) };
+    opts.chart_dist = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, grid: { left: 50, right: 24, top: 66, bottom: 60, containLabel: true }, xAxis: { type: 'category', data: a.segs.map(s => s.name), ...axisStyle }, yAxis: { type: 'value', name: '人数', nameTextStyle: { color: '#9CA3AF', fontSize: 11 }, ...axisStyle, splitLine: splitLineStyle }, series: [{ name: '人数', type: 'bar', barWidth: '40%', itemStyle: { color: '#2D6A4F', borderRadius: [4, 4, 0, 0] }, data: a.segTotal, label: { show: true, position: 'top', color: '#4B5563', fontSize: 11 } }] };
+    opts.chart_seg_class = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, legend: { bottom: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11, color: '#4B5563' }, type: 'scroll' }, grid: { left: 50, right: 24, top: 54, bottom: 88, containLabel: true }, xAxis: { type: 'category', data: classNames, ...axisStyle }, yAxis: { type: 'value', name: '人数', ...axisStyle, splitLine: splitLineStyle }, series: a.segs.map((seg, i) => ({ name: seg.name, type: 'bar', stack: 'total', barWidth: '46%', itemStyle: { color: COLORS[i % COLORS.length] }, data: a.segByClass.map(c => c.counts[i]) })) };
   }
 
   if (a.indicators.rate) {
@@ -1341,18 +1545,19 @@ function chartOptions(a){
     if (rateCols.length) {
       const rateSeries = rateCols.map(d => ({ name: d.label, type: 'bar', barWidth: '18%', itemStyle: { color: d.color, borderRadius: [2, 2, 0, 0] }, label: { show: false }, data: classNames.length ? a.classes.map(c => +c[d.key + 'Rate'].toFixed(4)) : [+a[d.key + 'Rate'].toFixed(4)] }));
       if (classNames.length) {
-        rateSeries[0].markLine = { silent: true, symbol: ['none', 'none'], data: rateCols.map(d => ({
+        const markLinePositions = ['insideEndTop', 'insideEndBottom', 'insideStartTop', 'insideStartBottom', 'insideMiddleTop', 'insideMiddleBottom', 'insideEndTop', 'insideEndBottom'];
+        rateSeries[0].markLine = { silent: true, symbol: ['none', 'none'], data: rateCols.map((d, i) => ({
           yAxis: +a[d.key + 'Rate'].toFixed(4),
           lineStyle: { color: d.color, type: 'dashed', width: 1.5, opacity: 0.9 },
-          label: { show: true, position: 'insideEndTop', color: d.color, fontSize: 10, formatter: `全体${d.label} ${fmtPct(a[d.key + 'Rate'])}%` }
+          label: { show: true, position: markLinePositions[i % markLinePositions.length], color: d.color, fontSize: 11, backgroundColor: '#fff', padding: [4, 6], borderRadius: 3, formatter: `全体${d.label} ${fmtPct(a[d.key + 'Rate'])}%` }
         })) };
       }
-      opts.chart_rate = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmtPct(v) + '%' }, legend: { bottom: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11, color: '#4B5563' } }, grid: { left: 40, right: 20, top: 30, bottom: 50, containLabel: true }, xAxis: { type: 'category', data: classNames.length ? classNames : ['全体'], ...axisStyle }, yAxis: { type: 'value', max: 1, ...axisStyle, axisLabel: { color: '#6B7280', fontSize: 11, formatter: v => (v * 100).toFixed(0) + '%' }, splitLine: splitLineStyle }, series: rateSeries };
+      opts.chart_rate = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmtPct(v) + '%' }, legend: { bottom: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11, color: '#4B5563' } }, grid: { left: 50, right: 24, top: 54, bottom: 78, containLabel: true }, xAxis: { type: 'category', data: classNames.length ? classNames : ['全体'], ...axisStyle }, yAxis: { type: 'value', max: 1, ...axisStyle, axisLabel: { color: '#6B7280', fontSize: 11, formatter: v => (v * 100).toFixed(0) + '%' }, splitLine: splitLineStyle }, series: rateSeries };
     }
   }
 
   if (a.indicators.avg) {
-    opts.chart_avg = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => v == null ? '-' : fmtNum(v) + '分' }, grid: { left: 40, right: 50, top: 30, bottom: 30, containLabel: true }, xAxis: { type: 'category', data: classNames.length ? classNames : ['全体'], ...axisStyle }, yAxis: { type: 'value', ...axisStyle, splitLine: splitLineStyle }, series: [{
+    opts.chart_avg = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => v == null ? '-' : fmtNum(v) + '分' }, grid: { left: 55, right: 72, top: 58, bottom: 58, containLabel: true }, xAxis: { type: 'category', data: classNames.length ? classNames : ['全体'], ...axisStyle }, yAxis: { type: 'value', ...axisStyle, splitLine: splitLineStyle }, series: [{
       type: 'bar', barWidth: '40%', data: classNames.length ? a.classes.map(c => +c.mean.toFixed(2)) : [round2(a.mean)], itemStyle: { color: '#2D6A4F', borderRadius: [4, 4, 0, 0] }, label: { show: true, position: 'top', fontSize: 11, color: '#4B5563', formatter: p => fmtNum(p.value) },
       markLine: { silent: true, symbol: ['none', 'none'], lineStyle: { color: '#D4A35A', type: 'dashed', width: 2 }, label: { show: true, position: 'end', formatter: fmtNum(a.mean), fontSize: 11, color: '#D4A35A', backgroundColor: '#fff', padding: [3, 5], borderRadius: 4, distance: [0, 5] }, data: [{ yAxis: a.mean }] }
     }] };
@@ -1360,23 +1565,23 @@ function chartOptions(a){
 
   const tNames = a.typeRates.map(t => t.type);
   if (tNames.length) {
-    opts.chart_type = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmtPct(v) + '%' }, grid: { left: 20, right: 60, top: 20, bottom: 20, containLabel: true }, xAxis: { type: 'value', max: 1, ...axisStyle, axisLabel: { color: '#6B7280', fontSize: 11, formatter: v => (v * 100).toFixed(0) + '%' }, splitLine: splitLineStyle }, yAxis: { type: 'category', data: tNames, inverse: true, ...axisStyle }, series: [{ type: 'bar', barWidth: '52%', data: a.typeRates.map(t => +t.rate.toFixed(4)), itemStyle: { color: '#4f7cff', borderRadius: [0, 4, 4, 0] }, label: { show: true, position: 'right', fontSize: 11, color: '#4B5563', formatter: p => fmtPct(p.value) + '%' } }] };
+    opts.chart_type = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmtPct(v) + '%' }, grid: { left: 40, right: 92, top: 46, bottom: 48, containLabel: true }, xAxis: { type: 'value', max: 1, ...axisStyle, axisLabel: { color: '#6B7280', fontSize: 11, formatter: v => (v * 100).toFixed(0) + '%' }, splitLine: splitLineStyle }, yAxis: { type: 'category', data: tNames, inverse: true, ...axisStyle }, series: [{ type: 'bar', barWidth: '52%', data: a.typeRates.map(t => +t.rate.toFixed(4)), itemStyle: { color: '#4f7cff', borderRadius: [0, 4, 4, 0] }, label: { show: true, position: 'right', fontSize: 11, color: '#4B5563', formatter: p => fmtPct(p.value) + '%' } }] };
   }
 
   const qNames = a.questionRates.map(q => q.qno);
   if (qNames.length) {
-    opts.chart_q = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: params => { const p = params[0]; const q = a.questionRates[p.dataIndex]; return `${q.qno}<br/>题型：${q.type}<br/>得分率：${fmtPct(q.rate)}%`; } }, grid: { left: 40, right: 20, top: 30, bottom: qNames.length > 15 ? 50 : 30, containLabel: true }, xAxis: { type: 'category', data: qNames, ...axisStyle, axisLabel: { color: '#6B7280', fontSize: 10, interval: 0, rotate: qNames.length > 15 ? 45 : 0 } }, yAxis: { type: 'value', max: 1, ...axisStyle, axisLabel: { color: '#6B7280', fontSize: 11, formatter: v => (v * 100).toFixed(0) + '%' }, splitLine: splitLineStyle }, series: [{ type: 'bar', barWidth: '50%', data: a.questionRates.map(q => +q.rate.toFixed(4)), itemStyle: { color: '#4f7cff', borderRadius: [3, 3, 0, 0] }, label: { show: true, position: 'top', fontSize: 9, color: '#6B7280', formatter: p => fmtPct(p.value) + '%' } }] };
+    opts.chart_q = { animation: false, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: params => { const p = params[0]; const q = a.questionRates[p.dataIndex]; return `${q.qno}<br/>题型：${q.type}<br/>得分率：${fmtPct(q.rate)}%`; } }, grid: { left: 50, right: 24, top: 54, bottom: qNames.length > 15 ? 98 : 66, containLabel: true }, xAxis: { type: 'category', data: qNames, ...axisStyle, axisLabel: { color: '#6B7280', fontSize: 11, interval: 0, rotate: qNames.length > 15 ? 45 : 0 } }, yAxis: { type: 'value', max: 1, ...axisStyle, axisLabel: { color: '#6B7280', fontSize: 11, formatter: v => (v * 100).toFixed(0) + '%' }, splitLine: splitLineStyle }, series: [{ type: 'bar', barWidth: '50%', data: a.questionRates.map(q => +q.rate.toFixed(4)), itemStyle: { color: '#4f7cff', borderRadius: [3, 3, 0, 0] }, label: { show: true, position: 'top', fontSize: 11, color: '#4B5563', formatter: p => fmtPct(p.value) + '%' } }] };
   }
 
   return opts;
 }
 
-async function renderChartToDataURL(option, width, height){
+async function renderChartToDataURL(option, width, height, scale){
   const div = document.createElement('div');
   div.style.cssText = `position:absolute;left:-99999px;top:0;width:${width}px;height:${height}px;background:#fff;`;
   document.body.appendChild(div);
   const chart = echarts.init(div, null, {renderer:'canvas'});
-  chart.setOption({...option, animation:false});
+  chart.setOption({...scaleChartFontsForPPT(option, scale), animation:false});
   await new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 100); });
   let url = '';
   try { url = chart.getDataURL({type:'png', pixelRatio:3, backgroundColor:'#fff'}); } catch(e){}
@@ -1409,8 +1614,9 @@ async function prepareChartImages(a){
   const opts = chartOptions(a); const imgs = {};
   const pageOf = { chart_rate: 'rate', chart_avg: 'avg', chart_dist: 'dist', chart_seg_class: 'seg_class', chart_type: 'type', chart_q: 'question' };
   for (const [id, opt] of Object.entries(opts)){
-    const { w, h } = chartRenderSize(chartPageAspect(pageOf[id] || ''));
-    imgs[id] = await renderChartToDataURL(opt, w, h);
+    const key = pageOf[id] || '';
+    const { w, h } = chartRenderSize(chartPageAspect(key));
+    imgs[id] = await renderChartToDataURL(opt, w, h, chartFontScaleFor(key));
   }
   return imgs;
 }
@@ -1666,22 +1872,29 @@ function buildSummaryText(a){
   <p><b>三、教学建议</b><br>1. 针对学困生建立"一生一策"帮扶档案，加强基础补救训练。<br>2. 开展备课组集体教研，缩小班级差距。<br>3. 针对得分率偏低的大题与小题目，进行专项错题归因与变式训练。<br>4. 落实临界生提升计划，力促及格率和优秀率的双提升。</p>`;
 }
 
-/* PPT 学科总体分析卡片（按总体指标勾选动态生成） */
+/* PPT 学科总体分析卡片（按总体指标勾选动态生成）
+ * 实考人数 / 缺考人数 / 最高分 / 最低分 合并进「平均分」通栏卡片，不再单独占卡片 */
 function pptxOverallCards(a){
   const m = a.overallMetrics || {};
   const card = (lab, val, unit, desc, color) => `<div class="s-card"><div class="line" style="background:${color}"></div><div class="lab">${lab}</div><div class="val">${val}${unit?`<span>${unit}</span>`:''}</div><div class="desc">${desc}</div></div>`;
   const cards = [];
-  if (m.n) cards.push(card('实考人数', a.n, '人', `缺考 ${a.absent} 人`, '#1B4332'));
-  if (m.absent) cards.push(card('缺考人数', a.absent, '人', `实考 ${a.n} 人`, '#2D6A4F'));
-  if (m.mean) cards.push(card('平均分', fmtNum(a.mean), '分', `实考 ${a.n} 人`, '#2D6A4F'));
-  if (m.max) cards.push(card('最高分', fmtNum(a.max), '分', '最高分', '#8B5CF6'));
-  if (m.min) cards.push(card('最低分', fmtNum(a.min), '分', '最低分', '#14B8A6'));
+  const subs = overallSubStats(a);
+  let wide = false;
+  if (m.mean || subs.length){
+    const main = m.mean
+      ? `<div class="s-avg-main"><div class="lab">平均分</div><div class="val">${fmtNum(a.mean)}<span>分</span></div></div>`
+      : '';
+    const subHtml = subs.map(s => `<div class="s-sub"><div class="lab">${s.label}</div><div class="val">${s.val}<span>${s.unit}</span></div></div>`).join('');
+    cards.push(`<div class="s-card s-card-avg"><div class="line" style="background:#2D6A4F"></div>${main}<div class="s-avg-subs">${subHtml}</div></div>`);
+    wide = true;
+  }
   if (m.full) cards.push(card('满分率', fmtPct(a.fullRate), '%', `满分线 ${OP_TEXT[a.lines.full.op]} ${a.lines.full.value} · ${a.fullCount} 人`, '#8B5CF6'));
   if (m.exc) cards.push(card('优秀率', fmtPct(a.excRate), '%', `优秀线 ${OP_TEXT[a.lines.excellent.op]} ${a.lines.excellent.value} · ${a.excCount} 人`, '#14B8A6'));
   if (m.good) cards.push(card('良好率', fmtPct(a.goodRate), '%', `良好线 ${OP_TEXT[a.lines.good.op]} ${a.lines.good.value} · ${a.goodCount} 人`, '#F4A261'));
   if (m.pass) cards.push(card('及格率', fmtPct(a.passRate), '%', `及格线 ${OP_TEXT[a.lines.pass.op]} ${a.lines.pass.value} · ${a.passCount} 人`, '#2D6A4F'));
   if (m.low) cards.push(card('低分率', fmtPct(a.lowRate), '%', `低分线 ${OP_TEXT[a.lines.low.op]} ${a.lines.low.value} · ${a.lowCount} 人`, '#E76F51'));
-  const cols = cards.length > 6 ? 3 : 2;
+  const rateCount = cards.length - (wide ? 1 : 0); // 比率卡片数量决定列数：5 张及以上用 3 列，其余 2 列
+  const cols = rateCount >= 5 ? 3 : 2;
   return `<div class="s-cards" style="grid-template-columns: repeat(${cols}, 1fr); gap: 12px; flex: 1; align-content: start;">${cards.join('') || '<div class="s-card"><div class="lab">提示</div><div class="desc">未勾选总体分析指标</div></div>'}</div>`;
 }
 
@@ -1690,12 +1903,12 @@ function pptxOverallCards(a){
  * ============================================================ */
 /* PPT 内容页：数据分析文本卡（内容标题/正文/行距/上下边距均取该页设置） */
 function pptTextBlock(html, noFit, label){
-  return `<div class="s-dark-card" style="padding-top: var(--ppt-pad-y, 18px); padding-bottom: var(--ppt-pad-y, 18px);"><div class="lab" style="font-size: var(--ppt-ctitle-size, 18px); margin-bottom: var(--ppt-lab-gap, 16px);">${label || '数据分析'}</div><div class="content"${noFit ? ' data-no-fit="1"' : ''} style="font-size: var(--ppt-body-size, 15px); line-height: var(--ppt-lh, 27px); overflow: hidden; padding-top: 3px;">${html}</div></div>`;
+  return `<div class="s-dark-card" style="padding-top: var(--ppt-pad-y, 18px); padding-bottom: var(--ppt-pad-y, 18px);"><div class="lab" style="font-size: var(--ppt-ctitle-size, 18px); margin-bottom: var(--ppt-lab-gap, 16px);">${esc(label || DEFAULT_CONTENT_LABEL)}</div><div class="content"${noFit ? ' data-no-fit="1"' : ''} style="font-size: var(--ppt-body-size, 15px); line-height: var(--ppt-lh, 27px); overflow: hidden; padding-top: 3px;">${html}</div></div>`;
 }
 /* PPT 内容页双栏：按页面配置选择左图右文（h）或上图下文（v），每页独立生效 */
 function pptSplit(key, topHtml, textHtml){
   const layout = (state.pptLayout && state.pptLayout[key]) === 'v' ? 'v' : 'h';
-  const text = pptTextBlock(textHtml, layout === 'v');
+  const text = pptTextBlock(textHtml, layout === 'v', pptContentTitle(key));
   const top = /<img/i.test(topHtml) ? `<div class="img-center">${topHtml}</div>` : topHtml;
   if (layout === 'v'){
     return `<div class="s-split vsplit" style="flex-direction: column; gap: 12px;" data-vsplit data-vsplit-key="${key}">
@@ -1711,7 +1924,13 @@ function pptSplit(key, topHtml, textHtml){
 
 function buildSlideHTML(a, imgs, meta) {
   let current = 0;
-  const getFont = (key) => { const p = state.pptPages.find(x => x.key === key) || { title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16 }; return `--ppt-title-size: ${p.title}px; --ppt-body-size: ${p.body}px; --ppt-ctitle-size: ${p.ctitle ?? 18}px; --ppt-lh: ${p.lh ?? 27}px; --ppt-pad-y: ${p.padY ?? 18}px; --ppt-lab-gap: ${p.labGap ?? 16}px;`; };
+  const getFont = (key) => {
+    const p = state.pptPages.find(x => x.key === key) || { title: 40, body: 16, ctitle: 18, lh: 27, padY: 18, labGap: 16 };
+    const ratio = clampChartRatio(state.chartFontRatio); // 图注（图表标题）随「PPT 图表字号比例」同步缩放
+    const capPx = Math.round(CHART_CAP_BASE * ratio * 10) / 10;
+    const capSmPx = Math.round(CHART_CAP_BASE_SM * ratio * 10) / 10;
+    return `--ppt-title-size: ${p.title}px; --ppt-body-size: ${p.body}px; --ppt-ctitle-size: ${p.ctitle ?? 18}px; --ppt-lh: ${effectiveLineHeight(p)}px; --ppt-pad-y: ${p.padY ?? 18}px; --ppt-lab-gap: ${p.labGap ?? 16}px; --chart-cap-size: ${capPx}px; --chart-cap-size-sm: ${capSmPx}px;`;
+  };
   let slides = [];
 
   // 封面（主标题、副标题、英文标签、编制人、右下装饰图）
@@ -1825,7 +2044,7 @@ function buildSlideHTML(a, imgs, meta) {
   <div class="slide slide-content" style="${getFont('summary')}">
       
       <div class="s-title"><div class="en">SUMMARY</div><h2>总结</h2></div>
-      <div class="s-dark-card" style="flex: 1; padding-top: var(--ppt-pad-y, 18px); padding-bottom: var(--ppt-pad-y, 18px);"><div class="lab" style="font-size: var(--ppt-ctitle-size, 18px); margin-bottom: var(--ppt-lab-gap, 16px);">整体评价与教学建议</div><div class="content" style="font-size: var(--ppt-body-size, 15px); line-height: var(--ppt-lh, 27px); overflow: hidden; padding-top: 3px;">${state.texts.summary}</div></div>
+      <div class="s-dark-card" style="flex: 1; padding-top: var(--ppt-pad-y, 18px); padding-bottom: var(--ppt-pad-y, 18px);"><div class="lab" style="font-size: var(--ppt-ctitle-size, 18px); margin-bottom: var(--ppt-lab-gap, 16px);">${esc(pptContentTitle('summary'))}</div><div class="content" style="font-size: var(--ppt-body-size, 15px); line-height: var(--ppt-lh, 27px); overflow: hidden; padding-top: 3px;">${state.texts.summary}</div></div>
       
   </div>`);
 
@@ -1944,7 +2163,9 @@ function collapseShortTopPanels(root){
 /* ============================================================
  *  生成 & 下载
  * ============================================================ */
-async function prepareAll(){
+async function prepareAll(opts = {}){
+  const wantPdf = opts.pdf !== false;
+  const wantPptx = opts.pptx !== false;
   const a = state.analysis;
   const stage = $('#pdfStage');
   try {
@@ -1971,14 +2192,19 @@ async function prepareAll(){
         try { canvas.width = 0; canvas.height = 0; } catch(e){}
     }
     stage.innerHTML = '';
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF('l', 'mm', 'a4');
-    const pageH = 210; const imgW = 297, imgH = 167.06; const marginY = (pageH - imgH) / 2;
-    for (let i = 0; i < slideImages.length; i++) { if (i > 0) pdf.addPage(); pdf.addImage(slideImages[i], 'JPEG', 0, marginY, imgW, imgH); }
-    const pdfBlob = pdf.output('blob');
-    const pptx = new PptxGenJS(); pptx.layout = 'LAYOUT_16x9'; const pptW = 10, pptH = 5.625;
-    for (let i = 0; i < slideImages.length; i++) { const slide = pptx.addSlide(); slide.addImage({ data: slideImages[i], x: 0, y: 0, w: pptW, h: pptH }); }
-    const pptxBlob = await pptx.write({ outputType: 'blob' });
+    let pdfBlob = null, pptxBlob = null;
+    if (wantPdf) {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF('l', 'mm', 'a4');
+      const pageH = 210; const imgW = 297, imgH = 167.06; const marginY = (pageH - imgH) / 2;
+      for (let i = 0; i < slideImages.length; i++) { if (i > 0) pdf.addPage(); pdf.addImage(slideImages[i], 'JPEG', 0, marginY, imgW, imgH); }
+      pdfBlob = pdf.output('blob');
+    }
+    if (wantPptx) {
+      const pptx = new PptxGenJS(); pptx.layout = 'LAYOUT_16x9'; const pptW = 10, pptH = 5.625;
+      for (let i = 0; i < slideImages.length; i++) { const slide = pptx.addSlide(); slide.addImage({ data: slideImages[i], x: 0, y: 0, w: pptW, h: pptH }); }
+      pptxBlob = await pptx.write({ outputType: 'blob' });
+    }
     let previewHTML = '';
     slideImages.forEach(img => { previewHTML += `<img src="${img}" style="width:100%;max-width:900px;box-shadow:0 4px 16px rgba(0,0,0,0.15);border-radius:4px;margin-bottom:20px;">`; });
     return { pdfBlob, pptxBlob, previewHTML, pageCount: slideImages.length };
@@ -1987,24 +2213,23 @@ async function prepareAll(){
   }
 }
 
-async function generateAndDownloadAll(){
+async function generateAndPreviewReport(){
   if (!state.analysis){ toast('请先在「数据分析」中完成分析'); switchMainTab('analysis'); return; }
-  const btn = $('#btnGenerate'), btnPPT = $('#btnPPTOnly');
+  const btn = $('#btnGenerate');
   const fileName = $('#metaTitle').value.trim() || '学生数学考试';
   const sig = reportMetaSignature();
   const wasStale = reportStale;
 
-  // 报告信息 / PPT 内容页设置未改动时，直接在手势内同步复用上次结果重新下载（不会被浏览器拦截）
+  // 报告信息 / PPT 内容页设置未改动时复用上次结果，只刷新预览，不触发下载
   if (lastReport && !reportStale && lastReport.analysis === state.analysis && lastReport.sig === sig){
     releaseReportFileURLs();
     $('#reportWrap').innerHTML = buildDownloadBar(lastReport.fileName, { pdfBlob: lastReport.pdfBlob, pptxBlob: lastReport.pptxBlob, pageCount: lastReport.pageCount }) + lastReport.previewHTML;
-    downloadBlob(lastReport.pdfBlob, `${lastReport.fileName}_分析报告.pdf`);
-    downloadBlob(lastReport.pptxBlob, `${lastReport.fileName}_分析报告.pptx`);
-    toast('已重新下载：PDF + PPT ✓');
+    toast('报告已是最新，已显示预览 ✓');
     return;
   }
 
-  btn.disabled = true; btnPPT.disabled = true; btn.textContent = '⏳ 正在生成 PDF 与 PPT…';
+  setReportButtonsDisabled(true);
+  btn.textContent = '⏳ 正在生成报告并预览…';
   // 先清空上一次的大图预览：html2canvas 会克隆整页 DOM，保留旧预览会显著拖慢/拖垮再次生成
   $('#reportWrap').innerHTML = '<div class="report-empty">⏳ 正在生成报告，请稍候…</div>';
   toast(wasStale ? '检测到报告信息 / PPT 设置已修改，正在重新生成…' : '正在生成报告，请稍候…');
@@ -2014,28 +2239,26 @@ async function generateAndDownloadAll(){
     $('#reportWrap').innerHTML = buildDownloadBar(fileName, { pdfBlob, pptxBlob, pageCount }) + previewHTML;
     lastReport = { sig, analysis: state.analysis, fileName, pdfBlob, pptxBlob, previewHTML, pageCount };
     reportStale = false;
-    // 自动下载仅在浏览器允许时生效；被拦截也不影响上方「保存」按钮
-    try { downloadBlob(pdfBlob, `${fileName}_分析报告.pdf`); } catch(e){ console.error(e); }
-    await sleep(450);
-    try { downloadBlob(pptxBlob, `${fileName}_分析报告.pptx`); } catch(e){ console.error(e); }
-    const gestureActive = !!(navigator.userActivation && navigator.userActivation.isActive);
-    toast(gestureActive ? 'PDF 与 PPT 已开始下载 ✓' : '报告已生成；若未自动下载，请点击上方「保存」按钮');
+    toast('报告已生成并预览 ✓');
   } catch(err){
     console.error(err);
     toast('生成失败：' + ((err && err.message) ? err.message : '请重试'));
+  } finally {
+    setReportButtonsDisabled(false);
+    btn.textContent = REPORT_BTN_LABELS.generate;
   }
-  finally { btn.disabled = false; btnPPT.disabled = false; btn.textContent = '📥 生成报告并下载（PDF + PPT）'; }
 }
 
-async function downloadPPTOnly(){
+async function generatePPTAndDownload(){
   if (!state.analysis){ toast('请先在「数据分析」中完成分析'); switchMainTab('analysis'); return; }
-  const btn = $('#btnGenerate'), btnPPT = $('#btnPPTOnly');
+  const btn = $('#btnPPTOnly');
   const fileName = $('#metaTitle').value.trim() || '学生数学考试';
-  btn.disabled = true; btnPPT.disabled = true; btnPPT.textContent = '⏳ 正在生成 PPT…';
-  $('#reportWrap').innerHTML = '<div class="report-empty">⏳ 正在生成报告，请稍候…</div>';
+  setReportButtonsDisabled(true);
+  btn.textContent = '⏳ 正在生成 PPT…';
+  $('#reportWrap').innerHTML = '<div class="report-empty">⏳ 正在生成 PPT，请稍候…</div>';
   toast('正在生成 PPT，请稍候…');
   try {
-    const { pptxBlob, previewHTML, pageCount } = await prepareAll();
+    const { pptxBlob, previewHTML, pageCount } = await prepareAll({ pdf: false });
     releaseReportFileURLs();
     $('#reportWrap').innerHTML = buildDownloadBar(fileName, { pptxBlob, pageCount }) + previewHTML;
     try { downloadBlob(pptxBlob, `${fileName}_分析报告.pptx`); } catch(e){ console.error(e); }
@@ -2044,8 +2267,10 @@ async function downloadPPTOnly(){
   } catch(err){
     console.error(err);
     toast('生成 PPT 失败：' + ((err && err.message) ? err.message : '请重试'));
+  } finally {
+    setReportButtonsDisabled(false);
+    btn.textContent = REPORT_BTN_LABELS.ppt;
   }
-  finally { btn.disabled = false; btnPPT.disabled = false; btnPPT.textContent = '📊 仅下载 PPT'; }
 }
 
 /* ============================================================
@@ -2147,13 +2372,13 @@ async function buildEditablePPTX(a, imgs){
   const addDarkCard = (slide, x, y, w, h) => slide.addShape(pptx.ShapeType.roundRect, { x, y, w, h, fill: { color: CARD }, line: { color: CARD }, rectRadius: 0.05 });
   const addCardText = (slide, p, label, bodyHtml, box) => {
     const padX = U(28), padY = U(p.padY ?? 18);
-    const runs = [{ text: label || '数据分析', options: { bold: true, color: GOLD, fontSize: PT(p.ctitle ?? 18), breakLine: true } }];
+    const runs = [{ text: label || DEFAULT_CONTENT_LABEL, options: { bold: true, color: GOLD, fontSize: PT(p.ctitle ?? 18), breakLine: true } }];
     htmlToTextRuns(bodyHtml, LIGHT, GOLD, PT(p.body ?? 16)).forEach(r => runs.push(r));
     slide.addText(runs, {
       x: box.x + padX, y: box.y + padY,
       w: Math.max(0.25, box.w - padX * 2), h: Math.max(0.25, box.h - padY * 2),
       fontFace: FONT, fontSize: PT(p.body ?? 16), color: LIGHT,
-      lineSpacing: PT(p.lh ?? 27), valign: 'top', margin: 0
+      lineSpacing: PT(effectiveLineHeight(p)), valign: 'top', margin: 0
     });
   };
   const placeImage = (slide, data, aspect, area) => {
@@ -2195,7 +2420,7 @@ async function buildEditablePPTX(a, imgs){
       }
       const card = { x: U(MX), y: topArea.y + usedTopH + gap, w: U(1152), h: U(CONTENT_H) - usedTopH - gap };
       addDarkCard(slide, card.x, card.y, card.w, card.h);
-      addCardText(slide, p, '数据分析', textHtml, card);
+      addCardText(slide, p, pptContentTitle(key), textHtml, card);
     } else {
       const gap = U(24);
       const usable = U(1152) - gap;
@@ -2210,7 +2435,7 @@ async function buildEditablePPTX(a, imgs){
       }
       const card = { x: U(MX) + leftW + gap, y: U(CONTENT_TOP), w: rightW, h: U(CONTENT_H) };
       addDarkCard(slide, card.x, card.y, card.w, card.h);
-      addCardText(slide, p, '数据分析', textHtml, card);
+      addCardText(slide, p, pptContentTitle(key), textHtml, card);
     }
     return slide;
   };
@@ -2278,13 +2503,13 @@ async function buildEditablePPTX(a, imgs){
   addTitle(sum, 'SUMMARY', '总结', pS);
   const sumCard = { x: U(MX), y: U(CONTENT_TOP), w: U(1152), h: U(CONTENT_H) };
   addDarkCard(sum, sumCard.x, sumCard.y, sumCard.w, sumCard.h);
-  const sumRuns = [{ text: '整体评价与教学建议', options: { bold: true, color: GOLD, fontSize: PT(pS.ctitle ?? 18), breakLine: true } }];
+  const sumRuns = [{ text: pptContentTitle('summary'), options: { bold: true, color: GOLD, fontSize: PT(pS.ctitle ?? 18), breakLine: true } }];
   htmlToTextRuns(state.texts.summary, LIGHT, GOLD, PT(pS.body ?? 16)).forEach(r => sumRuns.push(r));
   sum.addText(sumRuns, {
     x: sumCard.x + U(28), y: sumCard.y + U(pS.padY ?? 18),
     w: sumCard.w - U(56), h: sumCard.h - U((pS.padY ?? 18) * 2),
     fontFace: FONT, fontSize: PT(pS.body ?? 16), color: LIGHT,
-    lineSpacing: PT(pS.lh ?? 27), valign: 'top', margin: 0
+    lineSpacing: PT(effectiveLineHeight(pS)), valign: 'top', margin: 0
   });
 
   /* 结束页 */
@@ -2298,12 +2523,11 @@ async function buildEditablePPTX(a, imgs){
   return pptx;
 }
 
-async function downloadEditablePPT(){
+async function generateEditablePPTAndDownload(){
   if (!state.analysis){ toast('请先在「数据分析」中完成分析'); switchMainTab('analysis'); return; }
-  const btn = $('#btnEditablePPT'), b1 = $('#btnGenerate'), b2 = $('#btnPPTOnly');
+  const btn = $('#btnEditablePPT');
   const fileName = $('#metaTitle').value.trim() || '学生数学考试';
-  const oldText = btn.textContent;
-  btn.disabled = b1.disabled = b2.disabled = true;
+  setReportButtonsDisabled(true);
   btn.textContent = '⏳ 正在生成可编辑 PPT…';
   toast('正在生成可编辑 PPT，请稍候…');
   try {
@@ -2317,8 +2541,8 @@ async function downloadEditablePPT(){
     console.error(err);
     toast('生成可编辑 PPT 失败：' + ((err && err.message) ? err.message : '请重试'));
   } finally {
-    btn.disabled = b1.disabled = b2.disabled = false;
-    btn.textContent = oldText;
+    setReportButtonsDisabled(false);
+    btn.textContent = REPORT_BTN_LABELS.editable;
   }
 }
 
@@ -2476,11 +2700,38 @@ function bindEvents(){
   $('#btnAddSegment').addEventListener('click', addSegment);
   $('#btnAddCriticalSegment').addEventListener('click', addCriticalSegment);
 
+  // 图表字号比例：PPT 图表（含图注）与数据分析图表分别生效
+  const bindChartRatio = (sel, key, after) => {
+    const el = $(sel); if (!el) return;
+    el.addEventListener('change', () => {
+      const pct = parseFloat(el.value);
+      state[key] = clampChartRatio((isFinite(pct) ? pct : 100) / 100);
+      syncChartRatioInputs();
+      if (after) after();
+      markDirty();
+    });
+  };
+  bindChartRatio('#chartFontRatio', 'chartFontRatio');
+  bindChartRatio('#analysisChartFontRatio', 'analysisChartFontRatio', refreshAnalysisChartFonts);
+  const ratioReset = $('#btnChartRatioReset');
+  if (ratioReset) ratioReset.addEventListener('click', () => {
+    state.chartFontRatio = 1; state.analysisChartFontRatio = 1;
+    syncChartRatioInputs(); refreshAnalysisChartFonts(); markDirty();
+  });
+
+  // 恢复默认排版：内容标题文字 / 字号 / 行距 / 边距 / 布局 / 上图文比例 / 图表字号比例一并复位
+  const layoutReset = $('#btnPptLayoutReset');
+  if (layoutReset) layoutReset.addEventListener('click', () => {
+    if (!confirm('确定把所有页面的内容标题文字、字号、行距、边距、页面布局、上图文比例与图表字号比例恢复为默认值吗？')) return;
+    resetPptLayout();
+    toast('已恢复默认排版，重新生成报告即可看到效果');
+  });
+
   // 分析
   $('#btnAnalyze').addEventListener('click', runAnalysis);
-  $('#btnGenerate').addEventListener('click', generateAndDownloadAll);
-  $('#btnPPTOnly').addEventListener('click', downloadPPTOnly);
-  $('#btnEditablePPT').addEventListener('click', downloadEditablePPT);
+  $('#btnGenerate').addEventListener('click', generateAndPreviewReport);
+  $('#btnPPTOnly').addEventListener('click', generatePPTAndDownload);
+  $('#btnEditablePPT').addEventListener('click', generateEditablePPTAndDownload);
 }
 
 /* ============================================================
@@ -2530,6 +2781,8 @@ function buildSnapshot(){
     pptPages: JSON.parse(JSON.stringify(state.pptPages)),
     pptLayout: JSON.parse(JSON.stringify(state.pptLayout)),
     pptVSplit: JSON.parse(JSON.stringify(state.pptVSplit)),
+    chartFontRatio: clampChartRatio(state.chartFontRatio),
+    analysisChartFontRatio: clampChartRatio(state.analysisChartFontRatio),
     texts: JSON.parse(JSON.stringify(state.texts || {})),
     analysis: state.analysis ? JSON.parse(JSON.stringify(state.analysis)) : null,
     meta
@@ -2549,12 +2802,15 @@ async function restoreSnapshot(){
     if (!snap) return false;
     if (snap.settings) state.settings = Object.assign({}, state.settings, snap.settings);
     if (Array.isArray(snap.pptPages) && snap.pptPages.length) state.pptPages = snap.pptPages.map(p => {
-      const page = Object.assign({ ctitle: 18, lh: 27, padY: 18, labGap: 16 }, p);
+      const def = DEFAULT_PPT_PAGES.find(x => x.key === p.key) || {};
+      const page = Object.assign({ ctitle: 18, lh: 27, padY: 18, labGap: 16, label: def.label || '' }, p);
       if (page.lh <= 3) page.lh = Math.round((page.body || 16) * page.lh); // 旧版行距为倍数，转为 px
-      return page;
+      return normalizePageMetrics(page); // 历史快照若行距偏小（如正文字号调大后未同步），按字号兜底，避免文字交叠
     });
     if (snap.pptLayout) state.pptLayout = Object.assign({}, state.pptLayout, snap.pptLayout);
     if (snap.pptVSplit) state.pptVSplit = Object.assign({}, state.pptVSplit, snap.pptVSplit);
+    if (snap.chartFontRatio != null) state.chartFontRatio = clampChartRatio(snap.chartFontRatio);
+    if (snap.analysisChartFontRatio != null) state.analysisChartFontRatio = clampChartRatio(snap.analysisChartFontRatio);
     if (snap.meta){
       if ($('#metaTitle') && snap.meta.title) $('#metaTitle').value = snap.meta.title;
       if ($('#metaSubTitle') && snap.meta.subTitle) $('#metaSubTitle').value = snap.meta.subTitle;
